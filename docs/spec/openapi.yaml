@@ -1,0 +1,203 @@
+openapi: 3.1.0
+info:
+  title: ExpenseOS API
+  version: 0.1.0
+  summary: US-first debt aggregation and score explanation API
+servers:
+  - url: http://localhost:3000
+paths:
+  /health:
+    get:
+      operationId: healthCheck
+      responses:
+        "200":
+          description: Service health
+  /v1/users/{userId}/snapshot:
+    get:
+      operationId: getDebtSnapshot
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Full debt snapshot including total owed and separated score families
+  /v1/users/{userId}/scores:
+    get:
+      operationId: getScores
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Score cards with source, scale, status, and explanation
+  /v1/plaid/link-token:
+    post:
+      operationId: createPlaidLinkToken
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - userId
+              properties:
+                userId:
+                  type: string
+      responses:
+        "200":
+          description: Plaid Link token
+  /v1/plaid/public-token/exchange:
+    post:
+      operationId: exchangePlaidPublicToken
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - userId
+                - publicToken
+              properties:
+                userId:
+                  type: string
+                publicToken:
+                  type: string
+      responses:
+        "200":
+          description: Token exchange result with server-side item storage metadata
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlaidExchangeResponse"
+  /v1/plaid/webhook:
+    post:
+      operationId: receivePlaidWebhook
+      responses:
+        "200":
+          description: Webhook accepted
+components:
+  schemas:
+    PlaidExchangeResponse:
+      type: object
+      required:
+        - provider
+        - mode
+        - itemId
+        - institutionId
+      properties:
+        provider:
+          type: string
+          enum:
+            - plaid
+        mode:
+          type: string
+          enum:
+            - mock
+            - live
+        itemId:
+          type: string
+        institutionId:
+          type: string
+        institutionName:
+          type:
+            - string
+            - "null"
+        linkedAt:
+          type:
+            - string
+            - "null"
+          format: date-time
+    ScoreCard:
+      type: object
+      required:
+        - kind
+        - label
+        - source
+        - status
+        - scaleMin
+        - scaleMax
+        - direction
+        - summary
+        - detail
+        - differences
+        - components
+      properties:
+        kind:
+          type: string
+          enum:
+            - debt_pressure
+            - bureau_fico
+            - bureau_vantagescore
+            - cashflow_risk
+        label:
+          type: string
+        source:
+          type: string
+        value:
+          type:
+            - number
+            - "null"
+        status:
+          type: string
+          enum:
+            - available
+            - needs_provider
+            - insufficient_data
+        updatedAt:
+          type:
+            - string
+            - "null"
+          format: date-time
+        scaleMin:
+          type: number
+        scaleMax:
+          type: number
+        direction:
+          type: string
+          enum:
+            - higher_is_better
+            - higher_is_worse
+        summary:
+          type: string
+        detail:
+          type: string
+        differences:
+          type: array
+          items:
+            type: string
+        components:
+          type: array
+          items:
+            type: object
+            required:
+              - key
+              - label
+              - weight
+              - value
+              - impact
+              - detail
+            properties:
+              key:
+                type: string
+              label:
+                type: string
+              weight:
+                type: number
+              value:
+                type: number
+              impact:
+                type: string
+                enum:
+                  - positive
+                  - negative
+                  - neutral
+              detail:
+                type: string

@@ -1,0 +1,8 @@
+appId: com.s3nik.expenseos
+---
+- launchApp:
+    appId: "com.s3nik.expenseos"
+- waitForAnimationToEnd
+- assertVisible: "Total owed now"
+- assertVisible: "Institutions"
+- assertVisible: "American Express"

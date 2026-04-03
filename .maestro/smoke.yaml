@@ -1,0 +1,20 @@
+appId: com.s3nik.expenseos
+---
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd
+- assertVisible: "Total owed now"
+- assertVisible: "Institutions"
+- assertVisible: "American Express"
+- assertVisible: "Bank of America"
+- assertVisible: "Bilt"
+- scrollUntilVisible:
+    element: "FICO Score"
+    direction: DOWN
+- assertVisible: "Debt Pressure Score"
+- assertVisible: "FICO Score"
+- assertVisible: "VantageScore"
+- scrollUntilVisible:
+    element: "Cash-Flow Risk"
+    direction: DOWN
+- assertVisible: "Cash-Flow Risk"

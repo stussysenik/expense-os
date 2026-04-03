@@ -1,0 +1,109 @@
+name: ExpenseOS
+
+options:
+  minimumXcodeGenVersion: 2.45.0
+  deploymentTarget:
+    iOS: "18.0"
+
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+    DEVELOPMENT_TEAM: Q7M42X7722
+    PRODUCT_NAME: $(TARGET_NAME)
+    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: 0.1.0
+
+targets:
+  ExpenseOSCore:
+    type: framework
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - ExpenseOSCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.s3nik.expenseos.core
+        GENERATE_INFOPLIST_FILE: YES
+
+  ExpenseOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - ExpenseOS
+    dependencies:
+      - target: ExpenseOSCore
+      - framework: Vendor/LinkKit.xcframework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.s3nik.expenseos
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: ExpenseOS/App/ExpenseOS.entitlements
+        INFOPLIST_KEY_CFBundleDisplayName: ExpenseOS
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIRequiresFullScreen: NO
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone:
+          - UIInterfaceOrientationPortrait
+        SUPPORTS_MACCATALYST: NO
+
+  ExpenseOSWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - ExpenseOSWidget
+    dependencies:
+      - target: ExpenseOSCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.s3nik.expenseos.widget
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: ExpenseOSWidget/ExpenseOSWidget.entitlements
+        INFOPLIST_KEY_CFBundleDisplayName: ExpenseOS Widget
+        INFOPLIST_KEY_NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ExpenseOSWidgetBundle
+        SKIP_INSTALL: YES
+
+  ExpenseOSTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - ExpenseOSTests
+    dependencies:
+      - target: ExpenseOSCore
+      - target: ExpenseOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.s3nik.expenseos.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/ExpenseOS.app/ExpenseOS
+        BUNDLE_LOADER: $(TEST_HOST)
+
+  ExpenseOSUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - ExpenseOSUITests
+    dependencies:
+      - target: ExpenseOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.s3nik.expenseos.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: ExpenseOS
+
+schemes:
+  ExpenseOS:
+    build:
+      targets:
+        ExpenseOS: all
+        ExpenseOSWidget: all
+        ExpenseOSTests: [test]
+        ExpenseOSUITests: [test]
+    test:
+      targets:
+        - ExpenseOSTests
+        - ExpenseOSUITests

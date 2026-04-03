@@ -1,0 +1,1144 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		07E17A0B0FC19110861BB6FA /* ConnectedAccount.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98C16C729A625D15850B3B38 /* ConnectedAccount.swift */; };
+		0B286D8295AF7290394666E6 /* MockDebtSummaryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C262ECEAB6C28787E631B83 /* MockDebtSummaryService.swift */; };
+		0E30EF89F2E65F558FC368BB /* DashboardMetricCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC9E954027D1817B88B71FCE /* DashboardMetricCardView.swift */; };
+		0E3D7556780B1CDDE5C6D9B0 /* FinancialScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC2F9BCBF283695836E4C4A6 /* FinancialScore.swift */; };
+		0FE3F4A19DA88E6097C90F74 /* SyncState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 057C35E8B95A09A02CBB0993 /* SyncState.swift */; };
+		1373AF202F53F54310683F9A /* DebtRollup.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDBD2A507EC2AF9F4D3551F3 /* DebtRollup.swift */; };
+		14D522DE9CB9B3E5EEC9E9BD /* expenseos-smoke.yaml in Resources */ = {isa = PBXBuildFile; fileRef = AC8735EDA985ED8C65BEDDA4 /* expenseos-smoke.yaml */; };
+		169FD4328EE7586315FE02B9 /* MockDebtFeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7C750F162DE9C354E8331A3 /* MockDebtFeed.swift */; };
+		18E05E711D797AE200E3A79E /* DebtSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4569FA87469B5933005E28A7 /* DebtSnapshot.swift */; };
+		1E2FAF4955D6FD07832B35E8 /* LinkKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5180A15F3FF23D33E94C0D22 /* LinkKit.xcframework */; };
+		2034D5928DEDE164EFA2EBF0 /* ExpenseOSCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E19E1F87CF542A8C2D5B4C22 /* ExpenseOSCore.framework */; };
+		2149EBEC655A3109FE3225E7 /* DebtProjectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9DBD7EA61E5C2830D3CC0F4 /* DebtProjectionTests.swift */; };
+		2D962781D457B9EB44297C6D /* ScoreDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF510DA00B890F6B5F14DFFD /* ScoreDirection.swift */; };
+		423D03C462C9EFE0005C61F0 /* ExpenseOSWidgetEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1924B0D97183B600EA1069EA /* ExpenseOSWidgetEntryView.swift */; };
+		4544D06ECEAD345ACBEDBE99 /* ScoreCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D32888F1072223F396927534 /* ScoreCardView.swift */; };
+		4ABE52D325FEC69CDB8B02EC /* DataFreshness.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5F6592C7D8EB4DC182F8852 /* DataFreshness.swift */; };
+		4C34C1D6B450803558656BC9 /* ExpenseOSCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E19E1F87CF542A8C2D5B4C22 /* ExpenseOSCore.framework */; };
+		53978A209FF1EB309EFB2013 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 817C1E8710E124D8DC555A4D /* DashboardView.swift */; };
+		59668688BC94144CD2E16723 /* ExpenseOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25AB2B4C3984768870819293 /* ExpenseOSApp.swift */; };
+		5A0934E0712EFC4121BC46E8 /* expenseos-render.yaml in Resources */ = {isa = PBXBuildFile; fileRef = 8A56E36726503A8371076F1D /* expenseos-render.yaml */; };
+		5DC2344E0CAB676A9559F4B5 /* ScoreComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1465492DD8BA409AEE752AD /* ScoreComponent.swift */; };
+		5DCDA93EDD63F72D25E1E5A7 /* ScoreImpact.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFF22DBAB53B5176FA76B7DD /* ScoreImpact.swift */; };
+		5F5722A3E8C794BC9E927104 /* SharedSnapshotStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B27617403841447F56136F0E /* SharedSnapshotStore.swift */; };
+		6B67A846B4DF584B930EBCF2 /* ConnectionSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDD4AD06F52E5F0CBE8F86E1 /* ConnectionSettingsView.swift */; };
+		6EADE28DD5D9E48083E11F42 /* AccountRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA907C95D8626CF508C55DD8 /* AccountRowView.swift */; };
+		724B69BD7F1D8AEA48491A8E /* ExpenseOSCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E19E1F87CF542A8C2D5B4C22 /* ExpenseOSCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		773C1A39CF19C35F3C215B1A /* AccountKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC555EF3B642BBF39C722F12 /* AccountKind.swift */; };
+		79411DC2C3686BF3FD9A9F1A /* PlaidBackendClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAA7920FD8758EAFC3876359 /* PlaidBackendClient.swift */; };
+		7AA296661CDB54689C407BA1 /* ExpenseOSCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E19E1F87CF542A8C2D5B4C22 /* ExpenseOSCore.framework */; };
+		7CD9E799018D105BAA78F520 /* DebtProjection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10C0A795B7367E7B214BB2F7 /* DebtProjection.swift */; };
+		7D695F664BCADD6F543ED9E4 /* DashboardHeroCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7014E73AB71037D4854893E8 /* DashboardHeroCardView.swift */; };
+		885AA72B61F57D541E939FBF /* ScoreStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04167EFC1CC2A3D562408CEF /* ScoreStatus.swift */; };
+		9419B759AB133F215318B146 /* ExpenseOSCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E19E1F87CF542A8C2D5B4C22 /* ExpenseOSCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		9602D6AD58B695A234E82FDA /* ConnectionSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11EBB5518BF94A0E74BDDDE3 /* ConnectionSettings.swift */; };
+		99B34C6214E1BD5C49EC32F9 /* ExpenseOSWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D92D27635D222D948AED1E42 /* ExpenseOSWidgetBundle.swift */; };
+		9F8FFFA06DA8A99228BFF85F /* ScoreKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 773B1C2A09B9C5AC2FBD8F9D /* ScoreKind.swift */; };
+		9FD04073876688E68A722F12 /* ExpenseOSWidgetEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0902AE1BB7D37C6D09BA2C /* ExpenseOSWidgetEntry.swift */; };
+		A4D17360AEE6B73FF3F892F7 /* ExpenseOSWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E350FE26F97C8B4FF4CC9441 /* ExpenseOSWidget.swift */; };
+		A691EB7988399E3F0A7139B1 /* StatusPillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 130E5C741378D7D4A8667EA1 /* StatusPillView.swift */; };
+		AD31F4BECD1D375C9B9C621C /* BackendDebtSummaryServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D4EB6622AA46AA273B3F62 /* BackendDebtSummaryServiceTests.swift */; };
+		AEE3FC7EC4130091823686D2 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60BCAC1246C20F63BC29746E /* AppConfig.swift */; };
+		BF0C978B2C602CC97D8CF2B9 /* ExpenseOSWidgetProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9AB669954EBDD3B3F9DA597 /* ExpenseOSWidgetProvider.swift */; };
+		C57865F06F1A890B42AE15B5 /* BackendDebtSummaryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CD93B5F581DAEEC253968B7 /* BackendDebtSummaryService.swift */; };
+		C9628B9EAC04353BE6C65020 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF83E59C4E3043B936BDE9ED /* AppTheme.swift */; };
+		CFB4404DDBE5093B27FB2738 /* ScoreFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBA6D51167BF8CCEF5B72BA8 /* ScoreFactory.swift */; };
+		DF3489C235C3D9AABA5FEC89 /* ConnectedInstitution.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2563E60C2392EA9EACE11CF /* ConnectedInstitution.swift */; };
+		E0A0566D743397914E0266F9 /* DashboardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 983C71ED4E60DBC84C5F2C4F /* DashboardModel.swift */; };
+		E1B9FF5D59A5C8F199E2A054 /* FreshnessStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4140385EDCA01D627C8FE0A0 /* FreshnessStatus.swift */; };
+		E6E2A2ADE2242C057E30E223 /* ExpenseOSRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E205D23575A1C23E3DBEB7E5 /* ExpenseOSRootView.swift */; };
+		EEC95E237DF3CE484AEE8371 /* DebtSummaryServicing.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5C9A91FED633612143265A3 /* DebtSummaryServicing.swift */; };
+		EF66D5C18C7E6F31505C5D2C /* LinkKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 5180A15F3FF23D33E94C0D22 /* LinkKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F12476DD2102D8CDF6140DDF /* DashboardLedgerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDE8C076AA2A6D80BAC884F /* DashboardLedgerUITests.swift */; };
+		F158F16CEE178F5DEAE432E8 /* InstitutionCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 892EEFD3EACFA796CA3A6E31 /* InstitutionCardView.swift */; };
+		F4E55CC27CEEB29727D895A2 /* MockDebtScenario.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F0457DBDA5BF11829DABF68 /* MockDebtScenario.swift */; };
+		FA593F71BB5EEC4ED26CB58C /* ProviderKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = F125745C85E4BA8B8A1E96F8 /* ProviderKind.swift */; };
+		FCE132131FB314CDB5AFECDD /* PlaidLinkController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90810069E4E70613677D51EA /* PlaidLinkController.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3DC3F239D9B6FE83B15513B8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29267A11F8DA45936F149F92 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FA1518736425F7E9D0062E79;
+			remoteInfo = ExpenseOSCore;
+		};
+		3DCF3F8E60B94DE3BC86013D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29267A11F8DA45936F149F92 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 74DCCD54C8E5F9AF12C2E9BE;
+			remoteInfo = ExpenseOS;
+		};
+		B71F36F16D41A95011AB4DE7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29267A11F8DA45936F149F92 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FA1518736425F7E9D0062E79;
+			remoteInfo = ExpenseOSCore;
+		};
+		B93E876CE25BE80D4B93150B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29267A11F8DA45936F149F92 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FA1518736425F7E9D0062E79;
+			remoteInfo = ExpenseOSCore;
+		};
+		C240CF1FD77CED440D6A91AA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29267A11F8DA45936F149F92 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 74DCCD54C8E5F9AF12C2E9BE;
+			remoteInfo = ExpenseOS;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		18643D1E46B6B86F3E4B4F2E /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				9419B759AB133F215318B146 /* ExpenseOSCore.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		67A6BE342BB061EADD9CC518 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				724B69BD7F1D8AEA48491A8E /* ExpenseOSCore.framework in Embed Frameworks */,
+				EF66D5C18C7E6F31505C5D2C /* LinkKit.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		00EBB9534D03373228DA456D /* ExpenseOSWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ExpenseOSWidget.entitlements; sourceTree = "<group>"; };
+		04167EFC1CC2A3D562408CEF /* ScoreStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreStatus.swift; sourceTree = "<group>"; };
+		057C35E8B95A09A02CBB0993 /* SyncState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncState.swift; sourceTree = "<group>"; };
+		10C0A795B7367E7B214BB2F7 /* DebtProjection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtProjection.swift; sourceTree = "<group>"; };
+		11EBB5518BF94A0E74BDDDE3 /* ConnectionSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionSettings.swift; sourceTree = "<group>"; };
+		130E5C741378D7D4A8667EA1 /* StatusPillView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusPillView.swift; sourceTree = "<group>"; };
+		1924B0D97183B600EA1069EA /* ExpenseOSWidgetEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseOSWidgetEntryView.swift; sourceTree = "<group>"; };
+		1F3A66C8C37F1C00C003D761 /* ExpenseOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ExpenseOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		25AB2B4C3984768870819293 /* ExpenseOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseOSApp.swift; sourceTree = "<group>"; };
+		4140385EDCA01D627C8FE0A0 /* FreshnessStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreshnessStatus.swift; sourceTree = "<group>"; };
+		4569FA87469B5933005E28A7 /* DebtSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtSnapshot.swift; sourceTree = "<group>"; };
+		4CD93B5F581DAEEC253968B7 /* BackendDebtSummaryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendDebtSummaryService.swift; sourceTree = "<group>"; };
+		5180A15F3FF23D33E94C0D22 /* LinkKit.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = LinkKit.xcframework; path = Vendor/LinkKit.xcframework; sourceTree = "<group>"; };
+		5C262ECEAB6C28787E631B83 /* MockDebtSummaryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockDebtSummaryService.swift; sourceTree = "<group>"; };
+		60BCAC1246C20F63BC29746E /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		6BDE8C076AA2A6D80BAC884F /* DashboardLedgerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardLedgerUITests.swift; sourceTree = "<group>"; };
+		7014E73AB71037D4854893E8 /* DashboardHeroCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardHeroCardView.swift; sourceTree = "<group>"; };
+		773B1C2A09B9C5AC2FBD8F9D /* ScoreKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreKind.swift; sourceTree = "<group>"; };
+		817C1E8710E124D8DC555A4D /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		892EEFD3EACFA796CA3A6E31 /* InstitutionCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstitutionCardView.swift; sourceTree = "<group>"; };
+		8A56E36726503A8371076F1D /* expenseos-render.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = "expenseos-render.yaml"; sourceTree = "<group>"; };
+		8E0902AE1BB7D37C6D09BA2C /* ExpenseOSWidgetEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseOSWidgetEntry.swift; sourceTree = "<group>"; };
+		90810069E4E70613677D51EA /* PlaidLinkController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaidLinkController.swift; sourceTree = "<group>"; };
+		983C71ED4E60DBC84C5F2C4F /* DashboardModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardModel.swift; sourceTree = "<group>"; };
+		98C16C729A625D15850B3B38 /* ConnectedAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectedAccount.swift; sourceTree = "<group>"; };
+		9F0457DBDA5BF11829DABF68 /* MockDebtScenario.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockDebtScenario.swift; sourceTree = "<group>"; };
+		A9AB669954EBDD3B3F9DA597 /* ExpenseOSWidgetProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseOSWidgetProvider.swift; sourceTree = "<group>"; };
+		AA907C95D8626CF508C55DD8 /* AccountRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountRowView.swift; sourceTree = "<group>"; };
+		AC2F9BCBF283695836E4C4A6 /* FinancialScore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinancialScore.swift; sourceTree = "<group>"; };
+		AC8735EDA985ED8C65BEDDA4 /* expenseos-smoke.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = "expenseos-smoke.yaml"; sourceTree = "<group>"; };
+		AF510DA00B890F6B5F14DFFD /* ScoreDirection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreDirection.swift; sourceTree = "<group>"; };
+		AF83E59C4E3043B936BDE9ED /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		B1465492DD8BA409AEE752AD /* ScoreComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreComponent.swift; sourceTree = "<group>"; };
+		B27617403841447F56136F0E /* SharedSnapshotStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedSnapshotStore.swift; sourceTree = "<group>"; };
+		BBA6D51167BF8CCEF5B72BA8 /* ScoreFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreFactory.swift; sourceTree = "<group>"; };
+		BDD4AD06F52E5F0CBE8F86E1 /* ConnectionSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionSettingsView.swift; sourceTree = "<group>"; };
+		BFF22DBAB53B5176FA76B7DD /* ScoreImpact.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreImpact.swift; sourceTree = "<group>"; };
+		C1F8105400CEF1B36783A603 /* ExpenseOSUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ExpenseOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C2563E60C2392EA9EACE11CF /* ConnectedInstitution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectedInstitution.swift; sourceTree = "<group>"; };
+		D32888F1072223F396927534 /* ScoreCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreCardView.swift; sourceTree = "<group>"; };
+		D5C9A91FED633612143265A3 /* DebtSummaryServicing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtSummaryServicing.swift; sourceTree = "<group>"; };
+		D5F6592C7D8EB4DC182F8852 /* DataFreshness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataFreshness.swift; sourceTree = "<group>"; };
+		D92D27635D222D948AED1E42 /* ExpenseOSWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseOSWidgetBundle.swift; sourceTree = "<group>"; };
+		DAA7920FD8758EAFC3876359 /* PlaidBackendClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaidBackendClient.swift; sourceTree = "<group>"; };
+		DE05A3809CAB29BAA6B202F1 /* ExpenseOSWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ExpenseOSWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E19E1F87CF542A8C2D5B4C22 /* ExpenseOSCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = ExpenseOSCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		E205D23575A1C23E3DBEB7E5 /* ExpenseOSRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseOSRootView.swift; sourceTree = "<group>"; };
+		E350FE26F97C8B4FF4CC9441 /* ExpenseOSWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseOSWidget.swift; sourceTree = "<group>"; };
+		E7C750F162DE9C354E8331A3 /* MockDebtFeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockDebtFeed.swift; sourceTree = "<group>"; };
+		EC555EF3B642BBF39C722F12 /* AccountKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountKind.swift; sourceTree = "<group>"; };
+		EC9E954027D1817B88B71FCE /* DashboardMetricCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardMetricCardView.swift; sourceTree = "<group>"; };
+		EDBD2A507EC2AF9F4D3551F3 /* DebtRollup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtRollup.swift; sourceTree = "<group>"; };
+		F125745C85E4BA8B8A1E96F8 /* ProviderKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderKind.swift; sourceTree = "<group>"; };
+		F2D4EB6622AA46AA273B3F62 /* BackendDebtSummaryServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendDebtSummaryServiceTests.swift; sourceTree = "<group>"; };
+		F4780A1C678F1AFDFA5EF967 /* ExpenseOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ExpenseOS.entitlements; sourceTree = "<group>"; };
+		F5B4595DB63B74563FA6AB19 /* ExpenseOSTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ExpenseOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F9DBD7EA61E5C2830D3CC0F4 /* DebtProjectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtProjectionTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		43A2C42337E70C89C24B0AEE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7AA296661CDB54689C407BA1 /* ExpenseOSCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		61E50AE17A1BA6BC80CAD316 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2034D5928DEDE164EFA2EBF0 /* ExpenseOSCore.framework in Frameworks */,
+				1E2FAF4955D6FD07832B35E8 /* LinkKit.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BE53309B585542093715F7EB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4C34C1D6B450803558656BC9 /* ExpenseOSCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0A0BB17BB9065664B3D81E67 /* Remote */ = {
+			isa = PBXGroup;
+			children = (
+				4CD93B5F581DAEEC253968B7 /* BackendDebtSummaryService.swift */,
+			);
+			path = Remote;
+			sourceTree = "<group>";
+		};
+		0A78AB01C835660884F05A8D /* Smoke */ = {
+			isa = PBXGroup;
+			children = (
+				8A56E36726503A8371076F1D /* expenseos-render.yaml */,
+				AC8735EDA985ED8C65BEDDA4 /* expenseos-smoke.yaml */,
+			);
+			path = Smoke;
+			sourceTree = "<group>";
+		};
+		0E9C29DF5E9AB508DB38FB38 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				EC555EF3B642BBF39C722F12 /* AccountKind.swift */,
+				98C16C729A625D15850B3B38 /* ConnectedAccount.swift */,
+				C2563E60C2392EA9EACE11CF /* ConnectedInstitution.swift */,
+				D5F6592C7D8EB4DC182F8852 /* DataFreshness.swift */,
+				EDBD2A507EC2AF9F4D3551F3 /* DebtRollup.swift */,
+				4569FA87469B5933005E28A7 /* DebtSnapshot.swift */,
+				AC2F9BCBF283695836E4C4A6 /* FinancialScore.swift */,
+				4140385EDCA01D627C8FE0A0 /* FreshnessStatus.swift */,
+				F125745C85E4BA8B8A1E96F8 /* ProviderKind.swift */,
+				B1465492DD8BA409AEE752AD /* ScoreComponent.swift */,
+				AF510DA00B890F6B5F14DFFD /* ScoreDirection.swift */,
+				BFF22DBAB53B5176FA76B7DD /* ScoreImpact.swift */,
+				773B1C2A09B9C5AC2FBD8F9D /* ScoreKind.swift */,
+				04167EFC1CC2A3D562408CEF /* ScoreStatus.swift */,
+				057C35E8B95A09A02CBB0993 /* SyncState.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		1B855918E8EE69F05B77EC8B /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				10C0A795B7367E7B214BB2F7 /* DebtProjection.swift */,
+				D5C9A91FED633612143265A3 /* DebtSummaryServicing.swift */,
+				BBA6D51167BF8CCEF5B72BA8 /* ScoreFactory.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		2A3C949CA3C52CAE50C20AFB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1F3A66C8C37F1C00C003D761 /* ExpenseOS.app */,
+				E19E1F87CF542A8C2D5B4C22 /* ExpenseOSCore.framework */,
+				F5B4595DB63B74563FA6AB19 /* ExpenseOSTests.xctest */,
+				C1F8105400CEF1B36783A603 /* ExpenseOSUITests.xctest */,
+				DE05A3809CAB29BAA6B202F1 /* ExpenseOSWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2EB47D285D1DFBC924EFBD0F /* Infrastructure */ = {
+			isa = PBXGroup;
+			children = (
+				80315AE01EE89192B081BB82 /* Mock */,
+				0A0BB17BB9065664B3D81E67 /* Remote */,
+				5ACE9FCEB200CC0B76C94FB2 /* Storage */,
+			);
+			path = Infrastructure;
+			sourceTree = "<group>";
+		};
+		33AD23F5F12DF8D61728FE17 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				AF83E59C4E3043B936BDE9ED /* AppTheme.swift */,
+				11EBB5518BF94A0E74BDDDE3 /* ConnectionSettings.swift */,
+				F4780A1C678F1AFDFA5EF967 /* ExpenseOS.entitlements */,
+				25AB2B4C3984768870819293 /* ExpenseOSApp.swift */,
+				E205D23575A1C23E3DBEB7E5 /* ExpenseOSRootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		3F1CDB7FFEA3ED4C9A85E666 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				5180A15F3FF23D33E94C0D22 /* LinkKit.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		3F2929F3A60974EDB3A38DED /* Connections */ = {
+			isa = PBXGroup;
+			children = (
+				DAA7920FD8758EAFC3876359 /* PlaidBackendClient.swift */,
+				90810069E4E70613677D51EA /* PlaidLinkController.swift */,
+			);
+			path = Connections;
+			sourceTree = "<group>";
+		};
+		42195EE9256F1EE8212BADA9 /* ExpenseOSWidget */ = {
+			isa = PBXGroup;
+			children = (
+				00EBB9534D03373228DA456D /* ExpenseOSWidget.entitlements */,
+				E350FE26F97C8B4FF4CC9441 /* ExpenseOSWidget.swift */,
+				D92D27635D222D948AED1E42 /* ExpenseOSWidgetBundle.swift */,
+				8E0902AE1BB7D37C6D09BA2C /* ExpenseOSWidgetEntry.swift */,
+				1924B0D97183B600EA1069EA /* ExpenseOSWidgetEntryView.swift */,
+				A9AB669954EBDD3B3F9DA597 /* ExpenseOSWidgetProvider.swift */,
+			);
+			path = ExpenseOSWidget;
+			sourceTree = "<group>";
+		};
+		5ACE9FCEB200CC0B76C94FB2 /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				B27617403841447F56136F0E /* SharedSnapshotStore.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		5BF888DD779E8A011D7D5056 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				3F2929F3A60974EDB3A38DED /* Connections */,
+				FCF2E0DB40B3B6BBD025FAF2 /* Dashboard */,
+				7BFCC28CBCBA620BEB49CA70 /* Settings */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		5C636E9D45F9E90A75D99734 /* ExpenseOSCore */ = {
+			isa = PBXGroup;
+			children = (
+				A2AA8FC928CA46F1FA8088B1 /* Domain */,
+				2EB47D285D1DFBC924EFBD0F /* Infrastructure */,
+				EE59FFD01AC9103C8476BE4F /* Support */,
+			);
+			path = ExpenseOSCore;
+			sourceTree = "<group>";
+		};
+		7121EEFD969E8C1ED564109D /* ExpenseOSUITests */ = {
+			isa = PBXGroup;
+			children = (
+				6BDE8C076AA2A6D80BAC884F /* DashboardLedgerUITests.swift */,
+			);
+			path = ExpenseOSUITests;
+			sourceTree = "<group>";
+		};
+		7BFCC28CBCBA620BEB49CA70 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				BDD4AD06F52E5F0CBE8F86E1 /* ConnectionSettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		80315AE01EE89192B081BB82 /* Mock */ = {
+			isa = PBXGroup;
+			children = (
+				E7C750F162DE9C354E8331A3 /* MockDebtFeed.swift */,
+				9F0457DBDA5BF11829DABF68 /* MockDebtScenario.swift */,
+				5C262ECEAB6C28787E631B83 /* MockDebtSummaryService.swift */,
+			);
+			path = Mock;
+			sourceTree = "<group>";
+		};
+		9D565C23FC93B4B8146C8533 /* ExpenseOS */ = {
+			isa = PBXGroup;
+			children = (
+				33AD23F5F12DF8D61728FE17 /* App */,
+				5BF888DD779E8A011D7D5056 /* Features */,
+			);
+			path = ExpenseOS;
+			sourceTree = "<group>";
+		};
+		A2AA8FC928CA46F1FA8088B1 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				0E9C29DF5E9AB508DB38FB38 /* Models */,
+				1B855918E8EE69F05B77EC8B /* Services */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		D61181A943B79F63FF7A0076 = {
+			isa = PBXGroup;
+			children = (
+				9D565C23FC93B4B8146C8533 /* ExpenseOS */,
+				5C636E9D45F9E90A75D99734 /* ExpenseOSCore */,
+				F84352B1B0886F1954883760 /* ExpenseOSTests */,
+				7121EEFD969E8C1ED564109D /* ExpenseOSUITests */,
+				42195EE9256F1EE8212BADA9 /* ExpenseOSWidget */,
+				3F1CDB7FFEA3ED4C9A85E666 /* Frameworks */,
+				2A3C949CA3C52CAE50C20AFB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EE59FFD01AC9103C8476BE4F /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				60BCAC1246C20F63BC29746E /* AppConfig.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		F84352B1B0886F1954883760 /* ExpenseOSTests */ = {
+			isa = PBXGroup;
+			children = (
+				F2D4EB6622AA46AA273B3F62 /* BackendDebtSummaryServiceTests.swift */,
+				F9DBD7EA61E5C2830D3CC0F4 /* DebtProjectionTests.swift */,
+				0A78AB01C835660884F05A8D /* Smoke */,
+			);
+			path = ExpenseOSTests;
+			sourceTree = "<group>";
+		};
+		FCF2E0DB40B3B6BBD025FAF2 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				AA907C95D8626CF508C55DD8 /* AccountRowView.swift */,
+				7014E73AB71037D4854893E8 /* DashboardHeroCardView.swift */,
+				EC9E954027D1817B88B71FCE /* DashboardMetricCardView.swift */,
+				983C71ED4E60DBC84C5F2C4F /* DashboardModel.swift */,
+				817C1E8710E124D8DC555A4D /* DashboardView.swift */,
+				892EEFD3EACFA796CA3A6E31 /* InstitutionCardView.swift */,
+				D32888F1072223F396927534 /* ScoreCardView.swift */,
+				130E5C741378D7D4A8667EA1 /* StatusPillView.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		"TEMP_A3BDD5E7-AE54-4C87-A46A-8045DA2C7E8A" /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		"TEMP_DC0F1B2C-4BEE-4162-8459-06BB82237F10" /* Infrastructure */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Infrastructure;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		04D8B662068691DAF00EF8B4 /* ExpenseOSUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1CEA50214B37CAE335FFFA41 /* Build configuration list for PBXNativeTarget "ExpenseOSUITests" */;
+			buildPhases = (
+				ADCCA8C0A18B80150D5F4076 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E3AE5B63D3600DA6D5C86277 /* PBXTargetDependency */,
+			);
+			name = ExpenseOSUITests;
+			packageProductDependencies = (
+			);
+			productName = ExpenseOSUITests;
+			productReference = C1F8105400CEF1B36783A603 /* ExpenseOSUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		3562E4EDCBBFE6E0A9A28529 /* ExpenseOSTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 627D42380E2FB887B2D527E2 /* Build configuration list for PBXNativeTarget "ExpenseOSTests" */;
+			buildPhases = (
+				02F070B5498707BDAAA05529 /* Sources */,
+				739458069BF3AEC20CA2D930 /* Resources */,
+				43A2C42337E70C89C24B0AEE /* Frameworks */,
+				18643D1E46B6B86F3E4B4F2E /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C7E0198E9E5031ADCF2A54DB /* PBXTargetDependency */,
+				77D62FC124E9C42B08CD03C1 /* PBXTargetDependency */,
+			);
+			name = ExpenseOSTests;
+			packageProductDependencies = (
+			);
+			productName = ExpenseOSTests;
+			productReference = F5B4595DB63B74563FA6AB19 /* ExpenseOSTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		74DCCD54C8E5F9AF12C2E9BE /* ExpenseOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6E7B506DEFA991F527B655D8 /* Build configuration list for PBXNativeTarget "ExpenseOS" */;
+			buildPhases = (
+				7B148DDEBFD3E628DAFED050 /* Sources */,
+				61E50AE17A1BA6BC80CAD316 /* Frameworks */,
+				67A6BE342BB061EADD9CC518 /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7F75D0D934C4320C4D09B8B8 /* PBXTargetDependency */,
+			);
+			name = ExpenseOS;
+			packageProductDependencies = (
+			);
+			productName = ExpenseOS;
+			productReference = 1F3A66C8C37F1C00C003D761 /* ExpenseOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DAB154960DE6E3DA448B2B15 /* ExpenseOSWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 37F5ECB68A7F1DC5095AAC9C /* Build configuration list for PBXNativeTarget "ExpenseOSWidget" */;
+			buildPhases = (
+				BB260B463D626023181B9F75 /* Sources */,
+				BE53309B585542093715F7EB /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				523510FA444707B135399DB0 /* PBXTargetDependency */,
+			);
+			name = ExpenseOSWidget;
+			packageProductDependencies = (
+			);
+			productName = ExpenseOSWidget;
+			productReference = DE05A3809CAB29BAA6B202F1 /* ExpenseOSWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		FA1518736425F7E9D0062E79 /* ExpenseOSCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E4B0B089D3486A0ECF8D28B3 /* Build configuration list for PBXNativeTarget "ExpenseOSCore" */;
+			buildPhases = (
+				F1D97BE96F0FDBFBD70A5E96 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ExpenseOSCore;
+			packageProductDependencies = (
+			);
+			productName = ExpenseOSCore;
+			productReference = E19E1F87CF542A8C2D5B4C22 /* ExpenseOSCore.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		29267A11F8DA45936F149F92 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					04D8B662068691DAF00EF8B4 = {
+						DevelopmentTeam = Q7M42X7722;
+						TestTargetID = 74DCCD54C8E5F9AF12C2E9BE;
+					};
+					3562E4EDCBBFE6E0A9A28529 = {
+						DevelopmentTeam = Q7M42X7722;
+					};
+					74DCCD54C8E5F9AF12C2E9BE = {
+						DevelopmentTeam = Q7M42X7722;
+					};
+					DAB154960DE6E3DA448B2B15 = {
+						DevelopmentTeam = Q7M42X7722;
+					};
+					FA1518736425F7E9D0062E79 = {
+						DevelopmentTeam = Q7M42X7722;
+					};
+				};
+			};
+			buildConfigurationList = A9F93B628763A55260A48B8C /* Build configuration list for PBXProject "ExpenseOS" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D61181A943B79F63FF7A0076;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2A3C949CA3C52CAE50C20AFB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				74DCCD54C8E5F9AF12C2E9BE /* ExpenseOS */,
+				FA1518736425F7E9D0062E79 /* ExpenseOSCore */,
+				3562E4EDCBBFE6E0A9A28529 /* ExpenseOSTests */,
+				04D8B662068691DAF00EF8B4 /* ExpenseOSUITests */,
+				DAB154960DE6E3DA448B2B15 /* ExpenseOSWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		739458069BF3AEC20CA2D930 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A0934E0712EFC4121BC46E8 /* expenseos-render.yaml in Resources */,
+				14D522DE9CB9B3E5EEC9E9BD /* expenseos-smoke.yaml in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		02F070B5498707BDAAA05529 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AD31F4BECD1D375C9B9C621C /* BackendDebtSummaryServiceTests.swift in Sources */,
+				2149EBEC655A3109FE3225E7 /* DebtProjectionTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B148DDEBFD3E628DAFED050 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6EADE28DD5D9E48083E11F42 /* AccountRowView.swift in Sources */,
+				C9628B9EAC04353BE6C65020 /* AppTheme.swift in Sources */,
+				9602D6AD58B695A234E82FDA /* ConnectionSettings.swift in Sources */,
+				6B67A846B4DF584B930EBCF2 /* ConnectionSettingsView.swift in Sources */,
+				7D695F664BCADD6F543ED9E4 /* DashboardHeroCardView.swift in Sources */,
+				0E30EF89F2E65F558FC368BB /* DashboardMetricCardView.swift in Sources */,
+				E0A0566D743397914E0266F9 /* DashboardModel.swift in Sources */,
+				53978A209FF1EB309EFB2013 /* DashboardView.swift in Sources */,
+				59668688BC94144CD2E16723 /* ExpenseOSApp.swift in Sources */,
+				E6E2A2ADE2242C057E30E223 /* ExpenseOSRootView.swift in Sources */,
+				F158F16CEE178F5DEAE432E8 /* InstitutionCardView.swift in Sources */,
+				79411DC2C3686BF3FD9A9F1A /* PlaidBackendClient.swift in Sources */,
+				FCE132131FB314CDB5AFECDD /* PlaidLinkController.swift in Sources */,
+				4544D06ECEAD345ACBEDBE99 /* ScoreCardView.swift in Sources */,
+				A691EB7988399E3F0A7139B1 /* StatusPillView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ADCCA8C0A18B80150D5F4076 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F12476DD2102D8CDF6140DDF /* DashboardLedgerUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BB260B463D626023181B9F75 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A4D17360AEE6B73FF3F892F7 /* ExpenseOSWidget.swift in Sources */,
+				99B34C6214E1BD5C49EC32F9 /* ExpenseOSWidgetBundle.swift in Sources */,
+				9FD04073876688E68A722F12 /* ExpenseOSWidgetEntry.swift in Sources */,
+				423D03C462C9EFE0005C61F0 /* ExpenseOSWidgetEntryView.swift in Sources */,
+				BF0C978B2C602CC97D8CF2B9 /* ExpenseOSWidgetProvider.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1D97BE96F0FDBFBD70A5E96 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				773C1A39CF19C35F3C215B1A /* AccountKind.swift in Sources */,
+				AEE3FC7EC4130091823686D2 /* AppConfig.swift in Sources */,
+				C57865F06F1A890B42AE15B5 /* BackendDebtSummaryService.swift in Sources */,
+				07E17A0B0FC19110861BB6FA /* ConnectedAccount.swift in Sources */,
+				DF3489C235C3D9AABA5FEC89 /* ConnectedInstitution.swift in Sources */,
+				4ABE52D325FEC69CDB8B02EC /* DataFreshness.swift in Sources */,
+				7CD9E799018D105BAA78F520 /* DebtProjection.swift in Sources */,
+				1373AF202F53F54310683F9A /* DebtRollup.swift in Sources */,
+				18E05E711D797AE200E3A79E /* DebtSnapshot.swift in Sources */,
+				EEC95E237DF3CE484AEE8371 /* DebtSummaryServicing.swift in Sources */,
+				0E3D7556780B1CDDE5C6D9B0 /* FinancialScore.swift in Sources */,
+				E1B9FF5D59A5C8F199E2A054 /* FreshnessStatus.swift in Sources */,
+				169FD4328EE7586315FE02B9 /* MockDebtFeed.swift in Sources */,
+				F4E55CC27CEEB29727D895A2 /* MockDebtScenario.swift in Sources */,
+				0B286D8295AF7290394666E6 /* MockDebtSummaryService.swift in Sources */,
+				FA593F71BB5EEC4ED26CB58C /* ProviderKind.swift in Sources */,
+				5DC2344E0CAB676A9559F4B5 /* ScoreComponent.swift in Sources */,
+				2D962781D457B9EB44297C6D /* ScoreDirection.swift in Sources */,
+				CFB4404DDBE5093B27FB2738 /* ScoreFactory.swift in Sources */,
+				5DCDA93EDD63F72D25E1E5A7 /* ScoreImpact.swift in Sources */,
+				9F8FFFA06DA8A99228BFF85F /* ScoreKind.swift in Sources */,
+				885AA72B61F57D541E939FBF /* ScoreStatus.swift in Sources */,
+				5F5722A3E8C794BC9E927104 /* SharedSnapshotStore.swift in Sources */,
+				0FE3F4A19DA88E6097C90F74 /* SyncState.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		523510FA444707B135399DB0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FA1518736425F7E9D0062E79 /* ExpenseOSCore */;
+			targetProxy = 3DC3F239D9B6FE83B15513B8 /* PBXContainerItemProxy */;
+		};
+		77D62FC124E9C42B08CD03C1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 74DCCD54C8E5F9AF12C2E9BE /* ExpenseOS */;
+			targetProxy = C240CF1FD77CED440D6A91AA /* PBXContainerItemProxy */;
+		};
+		7F75D0D934C4320C4D09B8B8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FA1518736425F7E9D0062E79 /* ExpenseOSCore */;
+			targetProxy = B93E876CE25BE80D4B93150B /* PBXContainerItemProxy */;
+		};
+		C7E0198E9E5031ADCF2A54DB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FA1518736425F7E9D0062E79 /* ExpenseOSCore */;
+			targetProxy = B71F36F16D41A95011AB4DE7 /* PBXContainerItemProxy */;
+		};
+		E3AE5B63D3600DA6D5C86277 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 74DCCD54C8E5F9AF12C2E9BE /* ExpenseOS */;
+			targetProxy = 3DCF3F8E60B94DE3BC86013D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1A7F07F2B601CD694287F434 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ExpenseOSWidget/ExpenseOSWidget.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "ExpenseOS Widget";
+				INFOPLIST_KEY_NSExtension = "[\"NSExtensionPrincipalClass\": \"$(PRODUCT_MODULE_NAME).ExpenseOSWidgetBundle\", \"NSExtensionPointIdentifier\": \"com.apple.widgetkit-extension\"]";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.s3nik.expenseos.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		202DE3E0243D991137661C23 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ExpenseOSWidget/ExpenseOSWidget.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "ExpenseOS Widget";
+				INFOPLIST_KEY_NSExtension = "[\"NSExtensionPrincipalClass\": \"$(PRODUCT_MODULE_NAME).ExpenseOSWidgetBundle\", \"NSExtensionPointIdentifier\": \"com.apple.widgetkit-extension\"]";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.s3nik.expenseos.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		2BF1BA10E0175AAB35E07235 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ExpenseOS/App/ExpenseOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Vendor\"",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ExpenseOS;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = (
+					UIInterfaceOrientationPortrait,
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.s3nik.expenseos;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		3A16423BF1C47EE303BA2542 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.s3nik.expenseos.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ExpenseOS;
+			};
+			name = Debug;
+		};
+		42DE3CA9B8B4AA1185A2ABAA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.s3nik.expenseos.core;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		4701F92D450E9DD3D8788F26 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = Q7M42X7722;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		5089E4175E19591E99225FAF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = Q7M42X7722;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		5EC03231516B5873D4152504 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.s3nik.expenseos.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ExpenseOS;
+			};
+			name = Release;
+		};
+		8156E3DEFA2A4C3522A869FC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.s3nik.expenseos.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ExpenseOS.app/ExpenseOS";
+			};
+			name = Release;
+		};
+		82866307BAE222BADD09BF02 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.s3nik.expenseos.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ExpenseOS.app/ExpenseOS";
+			};
+			name = Debug;
+		};
+		83B105053AFAE82F85C8F88A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ExpenseOS/App/ExpenseOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Vendor\"",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ExpenseOS;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = (
+					UIInterfaceOrientationPortrait,
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.s3nik.expenseos;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DECCD679B4F1BC6169D37ACC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.s3nik.expenseos.core;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1CEA50214B37CAE335FFFA41 /* Build configuration list for PBXNativeTarget "ExpenseOSUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3A16423BF1C47EE303BA2542 /* Debug */,
+				5EC03231516B5873D4152504 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		37F5ECB68A7F1DC5095AAC9C /* Build configuration list for PBXNativeTarget "ExpenseOSWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				202DE3E0243D991137661C23 /* Debug */,
+				1A7F07F2B601CD694287F434 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		627D42380E2FB887B2D527E2 /* Build configuration list for PBXNativeTarget "ExpenseOSTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				82866307BAE222BADD09BF02 /* Debug */,
+				8156E3DEFA2A4C3522A869FC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6E7B506DEFA991F527B655D8 /* Build configuration list for PBXNativeTarget "ExpenseOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				83B105053AFAE82F85C8F88A /* Debug */,
+				2BF1BA10E0175AAB35E07235 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A9F93B628763A55260A48B8C /* Build configuration list for PBXProject "ExpenseOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5089E4175E19591E99225FAF /* Debug */,
+				4701F92D450E9DD3D8788F26 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E4B0B089D3486A0ECF8D28B3 /* Build configuration list for PBXNativeTarget "ExpenseOSCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DECCD679B4F1BC6169D37ACC /* Debug */,
+				42DE3CA9B8B4AA1185A2ABAA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 29267A11F8DA45936F149F92 /* Project object */;
+}
