@@ -1,86 +1,72 @@
 # ExpenseOS
 
-Native SwiftUI debt dashboard for one job: show the exact amount owed now, who it belongs to, when it is due, and how fresh the data is.
+One exact number — every card, every due date, always current.
 
-## Table of Contents
+---
 
-- [Overview](#overview)
-- [Current Status](#current-status)
-- [Getting Started](#getting-started)
-- [Project Layout](#project-layout)
-- [Docs](#docs)
-- [Dev Tunnel](#dev-tunnel)
+SwiftUI debt dashboard. Shows the total you owe, which cards hold it, when each is due, and how fresh the data is. One screen. One snapshot. No navigation required.
 
-## Overview
+## What it is
 
-ExpenseOS is built around a single ledger-first experience:
+- **App** — SwiftUI ledger with totals, card names, due dates, and balances
+- **Widget** — same snapshot, at a glance
+- **Core** — shared domain models in `ExpenseOSCore`
+- **Backend** — TypeScript API for Plaid integration and snapshot projection
 
-- `ExpenseOS` iOS app in SwiftUI
-- `WidgetKit` extension for the same snapshot
-- shared domain logic in `ExpenseOSCore`
-- TypeScript backend for provider integration and snapshot projection
-- Plaid-first US integration path
+US-first via Plaid. Live data when linked, mock data until then.
 
-## Current Status
+## Status
 
-- The app renders a minimalist ledger dashboard with the exact card names, due dates, statement balances, and totals surfaced prominently.
-- The widget reads the same shared snapshot as the app.
-- The backend exposes Plaid token and snapshot routes, stores linked Plaid Items in memory for local development, and prefers live Plaid-backed card data over mock data once a user links an Item.
-- Plaid access tokens stay server-side; the app only receives link and exchange metadata.
-- Live Plaid sign-in is wired for the native app path, but OAuth institutions, persistent item storage, and webhook-driven refresh are still in progress.
+**Working** — ledger dashboard, widget, Plaid link flow, server-side token management, persistent storage (PostgreSQL + Drizzle ORM)
 
-## Getting Started
+**In progress** — Plaid production migration (Limited Production + full Production access requested), OAuth institutions, webhook refresh
 
-Generate the Xcode project:
+**Pending Plaid approval** — Limited Production keys (free, real bank connections) and full Production access (OAuth institutions like Chase, BofA, Wells Fargo). Security questionnaire and risk diligence submitted 2026-04-06.
 
-```bash
+## Run
+
+```sh
 xcodegen generate
 ```
 
-Build the app:
-
-```bash
-xcodebuild -project ExpenseOS.xcodeproj -scheme ExpenseOS -destination 'platform=iOS Simulator,name=iPhone 16 Pro' CODE_SIGNING_ALLOWED=NO build
+```sh
+xcodebuild -project ExpenseOS.xcodeproj -scheme ExpenseOS \
+  -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
+  CODE_SIGNING_ALLOWED=NO build
 ```
 
-Run tests:
-
-```bash
-xcodebuild -project ExpenseOS.xcodeproj -scheme ExpenseOS -destination 'platform=iOS Simulator,name=iPhone 16 Pro' CODE_SIGNING_ALLOWED=NO test
+```sh
+xcodebuild -project ExpenseOS.xcodeproj -scheme ExpenseOS \
+  -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
+  CODE_SIGNING_ALLOWED=NO test
 ```
 
-Run the backend:
-
-```bash
-cd backend
-npm install
-npm run dev
+```sh
+cd backend && npm install && npm run dev
 ```
 
-For local Plaid development, put your credentials in the repository root `.env.local`.
-Use `PLAID_CLIENT_ID` and `PLAID_SANDBOX_SECRET` for sandbox work. `PLAID_REDIRECT_URI` and `PLAID_WEBHOOK_URL` are optional until you are testing OAuth Link or webhook-driven flows.
+Plaid credentials go in `.env.local` at the repo root.
+Required: `PLAID_CLIENT_ID`, `PLAID_SECRET`.
+Set `PLAID_ENV` to `sandbox` (default), or `production` for real bank connections.
+Optional: `PLAID_REDIRECT_URI`, `PLAID_WEBHOOK_URL`, `DATABASE_URL`.
 
-## Project Layout
+## Structure
 
-- `ExpenseOS/` app entrypoint and SwiftUI feature views
-- `ExpenseOSCore/` shared domain models, projection logic, and services
-- `ExpenseOSWidget/` WidgetKit extension
-- `ExpenseOSTests/` unit tests and smoke flows
-- `backend/` Fastify API, Plaid routes, and snapshot store
-- `docs/` architecture, scoring, and flow references
+```
+ExpenseOS/        App and SwiftUI views
+ExpenseOSCore/    Domain models, projection, services
+ExpenseOSWidget/  WidgetKit extension
+ExpenseOSTests/   Unit tests
+backend/          Fastify API, Plaid routes, snapshot store
+docs/             Architecture, scoring, flow references
+```
 
 ## Docs
 
-- [Tech Stack](./TECHSTACK.md)
-- [Vision](./VISION.md)
-- [Roadmap](./ROADMAP.md)
-- [Architecture](./docs/architecture.md)
-- [Flow Deck](./docs/flowdeck.md)
-- [Scoring](./docs/scoring.md)
-- [OpenAPI](./docs/spec/openapi.yaml)
+[Tech Stack](./TECHSTACK.md) · [Vision](./VISION.md) · [Roadmap](./ROADMAP.md)
 
-## Dev Tunnel
+[Architecture](./docs/architecture.md) · [Flow Deck](./docs/flowdeck.md) · [Scoring](./docs/scoring.md) · [OpenAPI](./docs/spec/openapi.yaml)
 
-Use `scripts/run-dev-tunnel.sh` to create a temporary HTTPS tunnel for local Plaid development. It prints the tunnel-derived values for `EXPENSEOS_API_BASE_URL`, `PLAID_REDIRECT_URI`, and `PLAID_WEBHOOK_URL`, and can also write them to a file.
+## Dev tunnel
 
-See [Dev Tunnel](./docs/dev-tunnel.md) for usage.
+`scripts/run-dev-tunnel.sh` — temporary HTTPS tunnel for local Plaid work. See [usage](./docs/dev-tunnel.md).
