@@ -24,7 +24,7 @@ function nextDueDate(accounts: ConnectedAccount[]): string | undefined {
     .sort()[0];
 }
 
-function buildFreshness(institutions: ConnectedInstitution[], generatedAt: Date): DataFreshness {
+export function buildFreshness(institutions: ConnectedInstitution[], generatedAt: Date): DataFreshness {
   const refreshDates = institutions.map((institution) => new Date(institution.lastSuccessfulRefresh).getTime());
   const oldest = refreshDates.length > 0 ? new Date(Math.min(...refreshDates)) : undefined;
   const newest = refreshDates.length > 0 ? new Date(Math.max(...refreshDates)) : undefined;
