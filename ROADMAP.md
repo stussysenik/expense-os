@@ -2,26 +2,49 @@
 
 ## Table of Contents
 
-- [Now](#now)
+- [Now — Plaid Live Auth](#now--plaid-live-auth)
 - [Next](#next)
 - [Later](#later)
 
-## Now — Plaid Production Migration (blocked on Plaid approval)
+## Now — Plaid Live Auth
 
-Submitted 2026-04-06. Waiting for:
-- **Limited Production keys** — free tier, real bank connections (non-OAuth institutions)
-- **Full Production access** — Pay-as-you-go plan, OAuth institutions (Chase, BofA, Wells Fargo)
-- **Security questionnaire reviewed** — MFA docs, data retention policy, encryption-at-rest commitments submitted
+**Branch:** `feat/plaid-live-auth`
+**Plaid status:** Approved for testing with real data (development environment)
 
-### Ready to build once keys arrive
+### Working and verified
 
-- Encrypt Plaid access tokens at rest (AES-256) — committed in security questionnaire
-- Implement real webhook handler (currently a stub that echoes type)
-- Wire `PLAID_ENV=production` with production credentials
-- Remove legacy `development` environment URL
-- Set up OAuth redirect flow with Universal Links (for major banks)
-- Add `/item/remove` endpoint for user-initiated disconnection
-- Implement data retention/disposal per submitted policy (24-month tx, 30-day grace)
+| Component | Status | Detail |
+|---|---|---|
+| Plaid Gateway | Live | `link/token/create`, `public_token/exchange`, `accounts/balance/get`, `transactions/sync` (cursor-based) with `/transactions/get` fallback — all verified against sandbox API |
+| Update mode | Live | `createUpdateModeLinkToken()` for re-auth flows (`ITEM_LOGIN_REQUIRED`) |
+| Item removal | Live | `removeItem()` → `/item/remove` |
+| Webhook classification | Live | `classifyWebhookEvent()` routes `TRANSACTIONS.*` and `ITEM.*` events to `sync_transactions`, `reauth_required`, `consent_refresh` |
+| Backend routes (9) | Live | link-token, exchange, items, accounts, transactions, update-mode, item/remove, sync, webhook |
+| Unit tests | 39/39 | Gateway logic, webhook classification, route integration via Fastify inject |
+| PostgreSQL schema | Live | Drizzle ORM: users, plaid_items, accounts, transactions — auto-migration on startup |
+| Spend routes | Live | Live Plaid → DB cache → mock data fallback chain |
+| iOS LinkKit | Integrated | PlaidLinkController, LinkKit.xcframework in Vendor/ |
+| TypeScript | Clean | `tsc --noEmit` passes |
+| Env config | Live | Sandbox default, documented switch to development |
+
+### Blocked — needs manual setup
+
+| What | Why | How to unblock |
+|---|---|---|
+| **OAuth redirect URI** | Must register URI in Plaid Dashboard + configure iOS Universal Link with Apple App Site Association file | 1. Add `https://<tunnel>/plaid/oauth` to [Plaid Dashboard → API → Allowed redirect URIs](https://dashboard.plaid.com/developers/api) 2. Create `apple-app-site-association` JSON at `https://<tunnel>/.well-known/` 3. Set `PLAID_REDIRECT_URI` in `.env.local` |
+| **Development mode (real banks)** | Current secret is sandbox-only; development uses separate keys on `https://production.plaid.com` | 1. Copy development secret from [Plaid Dashboard → Keys](https://dashboard.plaid.com/developers/keys) 2. Set `PLAID_SECRET=<dev-secret>` and `PLAID_ENV=development` in `.env.local` |
+| **Full Production access** | Requires Plaid approval for OAuth institutions (Chase, BofA, Wells Fargo) | Request at [Plaid Dashboard → Production](https://dashboard.plaid.com/overview/production) — security questionnaire already submitted |
+
+### Needs finishing
+
+| What | Detail | Effort |
+|---|---|---|
+| **Webhook-triggered sync** | Webhooks are classified and logged but don't auto-trigger `transactionStore.saveTransactions()` | Small |
+| **iOS → Backend Link flow** | PlaidLinkController calls `/v1/plaid/link-token` from backend, exchanges public token, refreshes dashboard | Small |
+| **Access token encryption** | AES-256 encryption at rest for Plaid access tokens (committed in security questionnaire) | Medium |
+| **E2E Maestro test** | Full Link → exchange → accounts display flow via Maestro on simulator | Medium |
+| **Data retention policy** | 24-month transaction retention, 30-day grace period after disconnect — per submitted policy | Medium |
+| **Token rotation** | `/item/access_token/invalidate` for rotating access tokens | Small |
 
 ## Next
 
