@@ -1,4 +1,5 @@
 import SwiftUI
+import ExpenseOSCore
 
 struct ConnectionSettingsView: View {
     @Binding var settings: ConnectionSettings
@@ -9,10 +10,28 @@ struct ConnectionSettingsView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Ledger") {
+                    Picker("Ledger", selection: $settings.ledgerMode) {
+                        ForEach(LedgerMode.allCases) { mode in
+                            Text(mode.displayTitle).tag(mode)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                }
+
                 Section("Mode") {
                     Picker("Mode", selection: $settings.mode) {
                         ForEach(ConnectionMode.allCases) { mode in
                             Text(mode.displayName).tag(mode)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                }
+
+                Section("Theme") {
+                    Picker("Theme", selection: $settings.theme) {
+                        ForEach(ThemeKind.allCases) { theme in
+                            Text(theme.displayName).tag(theme)
                         }
                     }
                     .pickerStyle(.segmented)

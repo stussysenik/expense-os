@@ -9,4 +9,20 @@ enum AppTheme {
     static let dashboardBackground = Color(uiColor: .systemBackground)
     static let lineColor = Color(uiColor: .separator).opacity(0.55)
     static let subtleLineColor = Color(uiColor: .separator).opacity(0.24)
+
+    @MainActor static var activeTheme: ThemeKind = .standard
+
+    @MainActor static var isGlassEnabled: Bool {
+        activeTheme == .liquidGlass
+    }
+
+    @MainActor static var dashboardBackgroundForTheme: Color {
+        switch activeTheme {
+        case .standard:
+            return dashboardBackground
+        case .liquidGlass:
+            // Slightly tinted background for glass to show through
+            return Color(red: 0.95, green: 0.95, blue: 0.97)
+        }
+    }
 }

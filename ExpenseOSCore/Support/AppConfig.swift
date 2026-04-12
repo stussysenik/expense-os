@@ -14,7 +14,7 @@ public struct BackendRuntimeConfiguration: Sendable, Equatable {
 
 public enum AppConfig {
     public static let appGroupID = "group.com.s3nik.expenseos.shared"
-    public static let apiBaseURL = URL(string: "https://api.expenseos.app")!
+    public static let apiBaseURL = URL(string: "http://192.168.1.159:3000")!
     private static let backendModeArgument = "-ExpenseOSBackendMode"
     private static let apiBaseURLArgument = "-ExpenseOSAPIBaseURL"
     private static let backendUserIDArgument = "-ExpenseOSBackendUserID"
@@ -111,15 +111,21 @@ public enum AppConfig {
     }
 
     private static func argumentValue(for key: String, arguments: [String]) -> String? {
-        guard let index = arguments.firstIndex(of: key) else {
-            return nil
+        // Standard format: key and value as separate arguments (-key value)
+        if let index = arguments.firstIndex(of: key) {
+            let valueIndex = arguments.index(after: index)
+            if valueIndex < arguments.endIndex {
+                return arguments[valueIndex]
+            }
         }
 
-        let valueIndex = arguments.index(after: index)
-        guard valueIndex < arguments.endIndex else {
-            return nil
+        // Combined format: key and value in one argument (-key value)
+        let prefix = key + " "
+        for arg in arguments where arg.hasPrefix(prefix) {
+            let value = String(arg.dropFirst(prefix.count))
+            if !value.isEmpty { return value }
         }
 
-        return arguments[valueIndex]
+        return nil
     }
 }

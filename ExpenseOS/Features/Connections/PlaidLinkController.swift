@@ -2,14 +2,15 @@ import Foundation
 import ExpenseOSCore
 import LinkKit
 import Observation
-import UIKit
+import SwiftUI
 
 @MainActor
 @Observable
 final class PlaidLinkController {
     private let configuration: BackendRuntimeConfiguration?
-    private var handler: Handler?
+    private(set) var handler: (any Handler)?
 
+    var isShowingLink = false
     var errorMessage: String?
     var isLinking = false
 
@@ -65,15 +66,7 @@ final class PlaidLinkController {
 
             case let .success(handler):
                 self.handler = handler
-
-                guard let presenter = PlaidPresentationContext.topViewController() else {
-                    self.handler = nil
-                    isLinking = false
-                    errorMessage = "ExpenseOS could not find a screen to present Plaid Link."
-                    return
-                }
-
-                handler.open(presentUsing: .viewController(presenter))
+                isShowingLink = true
             }
         } catch {
             isLinking = false
@@ -94,10 +87,12 @@ final class PlaidLinkController {
             _ = try await backendClient.exchangePublicToken(success.publicToken)
             handler = nil
             isLinking = false
+            isShowingLink = false
             await onLinked()
         } catch {
             handler = nil
             isLinking = false
+            isShowingLink = false
             errorMessage = error.localizedDescription
         }
     }
@@ -105,42 +100,10 @@ final class PlaidLinkController {
     private func handleExit(_ exit: LinkExit) {
         handler = nil
         isLinking = false
+        isShowingLink = false
 
         if let error = exit.error {
             errorMessage = error.localizedDescription
         }
-    }
-}
-
-private enum PlaidPresentationContext {
-    @MainActor
-    static func topViewController() -> UIViewController? {
-        let activeScene = UIApplication.shared.connectedScenes
-            .compactMap { $0 as? UIWindowScene }
-            .first { $0.activationState == .foregroundActive }
-
-        let rootViewController = activeScene?
-            .windows
-            .first { $0.isKeyWindow }?
-            .rootViewController
-
-        return topViewController(from: rootViewController)
-    }
-
-    @MainActor
-    private static func topViewController(from viewController: UIViewController?) -> UIViewController? {
-        if let navigationController = viewController as? UINavigationController {
-            return topViewController(from: navigationController.visibleViewController)
-        }
-
-        if let tabBarController = viewController as? UITabBarController {
-            return topViewController(from: tabBarController.selectedViewController)
-        }
-
-        if let presentedViewController = viewController?.presentedViewController {
-            return topViewController(from: presentedViewController)
-        }
-
-        return viewController
     }
 }
