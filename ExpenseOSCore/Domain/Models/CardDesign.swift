@@ -1,5 +1,17 @@
 import SwiftUI
 
+/// Which GPU shader to apply on top of the card gradient.
+public enum ShaderKind: Sendable {
+    /// Static linear gradient — no Metal shader. Used for all non-featured issuers.
+    case gradient
+    /// Diagonal rainbow holographic band. Used for Discovery Student.
+    case holographic
+    /// Sweeping anisotropic metallic streak. Used for Amex Blue Cash.
+    case metallic
+    /// Directional brushed-metal noise + iridescent logo spot. Used for Bilt 2.0.
+    case brushed
+}
+
 /// Visual design properties for credit/debit card art.
 ///
 /// Maps issuer names to brand-appropriate gradient colors,
@@ -9,17 +21,27 @@ public struct CardDesign: Equatable, Sendable {
     public let gradientEnd: Color
     public let textColor: Color
     public let accentColor: Color
+    public let shaderKind: ShaderKind
 
     public init(
         gradientStart: Color,
         gradientEnd: Color,
         textColor: Color = .white,
-        accentColor: Color = .white.opacity(0.6)
+        accentColor: Color = .white.opacity(0.6),
+        shaderKind: ShaderKind = .gradient
     ) {
         self.gradientStart = gradientStart
         self.gradientEnd = gradientEnd
         self.textColor = textColor
         self.accentColor = accentColor
+        self.shaderKind = shaderKind
+    }
+
+    public static func ==(lhs: CardDesign, rhs: CardDesign) -> Bool {
+        lhs.gradientStart == rhs.gradientStart &&
+        lhs.gradientEnd == rhs.gradientEnd &&
+        lhs.textColor == rhs.textColor &&
+        lhs.accentColor == rhs.accentColor
     }
 
     /// Returns a brand-matched card design for the given issuer name.
@@ -28,11 +50,12 @@ public struct CardDesign: Equatable, Sendable {
     /// so "Chase Sapphire" will match the Chase design.
     public static func forIssuer(_ issuerName: String) -> CardDesign {
         switch issuerName.lowercased() {
-        // American Express
+        // American Express — electric blue metallic
         case let name where name.contains("amex") || name.contains("american express"):
             return CardDesign(
-                gradientStart: Color(red: 0.0, green: 0.435, blue: 0.812),
-                gradientEnd: Color(red: 0.0, green: 0.09, blue: 0.353)
+                gradientStart: Color(red: 0.0, green: 0.42, blue: 0.85),
+                gradientEnd: Color(red: 0.0, green: 0.07, blue: 0.38),
+                shaderKind: .metallic
             )
         // Chase
         case let name where name.contains("chase"):
@@ -40,11 +63,12 @@ public struct CardDesign: Equatable, Sendable {
                 gradientStart: Color(red: 0.039, green: 0.239, blue: 0.569),
                 gradientEnd: Color(red: 0.0, green: 0.251, blue: 0.502)
             )
-        // Discover
+        // Discover — holographic cassette card
         case let name where name.contains("discover"):
             return CardDesign(
-                gradientStart: Color(red: 1.0, green: 0.4, blue: 0.0),
-                gradientEnd: Color(red: 0.91, green: 0.365, blue: 0.0)
+                gradientStart: Color(red: 1.0, green: 0.38, blue: 0.0),
+                gradientEnd: Color(red: 0.85, green: 0.28, blue: 0.0),
+                shaderKind: .holographic
             )
         // Best Buy / Citi
         case let name where name.contains("best buy"):
@@ -59,11 +83,13 @@ public struct CardDesign: Equatable, Sendable {
                 gradientStart: Color(red: 0.863, green: 0.078, blue: 0.235),
                 gradientEnd: Color(red: 0.545, green: 0.0, blue: 0.0)
             )
-        // Bilt
+        // Bilt — brushed graphite 2.0
         case let name where name.contains("bilt"):
             return CardDesign(
-                gradientStart: Color(red: 0.1, green: 0.1, blue: 0.1),
-                gradientEnd: Color(red: 0.2, green: 0.2, blue: 0.2)
+                gradientStart: Color(red: 0.07, green: 0.07, blue: 0.09),
+                gradientEnd: Color(red: 0.16, green: 0.16, blue: 0.20),
+                accentColor: Color.white.opacity(0.4),
+                shaderKind: .brushed
             )
         // Capital One
         case let name where name.contains("capital one"):

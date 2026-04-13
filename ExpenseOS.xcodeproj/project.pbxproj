@@ -27,6 +27,7 @@
 		2A21C38CFB0DEC8959CA5061 /* LedgerMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = D33998A6F6567E72A9CCD435 /* LedgerMode.swift */; };
 		2D962781D457B9EB44297C6D /* ScoreDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF510DA00B890F6B5F14DFFD /* ScoreDirection.swift */; };
 		310C49D5D3ABB27F58FC584F /* LiquidGlass.metal in Sources */ = {isa = PBXBuildFile; fileRef = 44E025236BD57C95BB5A3E12 /* LiquidGlass.metal */; };
+		338420B12BB8872FCA51B25B /* ClerkSignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AEBC7E4A5DAF292C75D189 /* ClerkSignInView.swift */; };
 		357EBDA1E2BA08F4BA945AB2 /* CategoryRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23CAAC7FF14552FD91AC532E /* CategoryRowView.swift */; };
 		3702A1E87A9F9A022D9AA387 /* MiniCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA19BCC30F65A4732FEB1EB7 /* MiniCardView.swift */; };
 		423D03C462C9EFE0005C61F0 /* ExpenseOSWidgetEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1924B0D97183B600EA1069EA /* ExpenseOSWidgetEntryView.swift */; };
@@ -58,6 +59,7 @@
 		9419B759AB133F215318B146 /* ExpenseOSCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E19E1F87CF542A8C2D5B4C22 /* ExpenseOSCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		9602D6AD58B695A234E82FDA /* ConnectionSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11EBB5518BF94A0E74BDDDE3 /* ConnectionSettings.swift */; };
 		99B34C6214E1BD5C49EC32F9 /* ExpenseOSWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D92D27635D222D948AED1E42 /* ExpenseOSWidgetBundle.swift */; };
+		9C49A95C27C40881F5E61E9D /* ClerkSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F59BBC98092992AD5223D5B0 /* ClerkSession.swift */; };
 		9F8FFFA06DA8A99228BFF85F /* ScoreKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 773B1C2A09B9C5AC2FBD8F9D /* ScoreKind.swift */; };
 		9FD04073876688E68A722F12 /* ExpenseOSWidgetEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0902AE1BB7D37C6D09BA2C /* ExpenseOSWidgetEntry.swift */; };
 		A4D17360AEE6B73FF3F892F7 /* ExpenseOSWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E350FE26F97C8B4FF4CC9441 /* ExpenseOSWidget.swift */; };
@@ -73,7 +75,9 @@
 		CFB4404DDBE5093B27FB2738 /* ScoreFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBA6D51167BF8CCEF5B72BA8 /* ScoreFactory.swift */; };
 		D4250BFABA48E05F066EBAA8 /* SpendProjection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45C54B76B34C78A1A66EFDF6 /* SpendProjection.swift */; };
 		D91B91D095C8BF3D1F8F686A /* BackendSpendSummaryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F234FD4A37AC1D05C9AB6F8 /* BackendSpendSummaryService.swift */; };
+		D96E436F8920FA4DBD246C2E /* CardMaterial.metal in Sources */ = {isa = PBXBuildFile; fileRef = 9FF7F8853ED2E33E15DB7484 /* CardMaterial.metal */; };
 		DB207DB9787DC91435DE9FA5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 12FF0EC1F3E17D23EEFF000E /* Assets.xcassets */; };
+		DCFC42F6EC78CE7AD2DA9BD9 /* ShaderLibrary+Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = D26C0CCD69CF9C648267BA5E /* ShaderLibrary+Card.swift */; };
 		DF3489C235C3D9AABA5FEC89 /* ConnectedInstitution.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2563E60C2392EA9EACE11CF /* ConnectedInstitution.swift */; };
 		E0A0566D743397914E0266F9 /* DashboardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 983C71ED4E60DBC84C5F2C4F /* DashboardModel.swift */; };
 		E1ABD9AD5942D3D0F3FA71D4 /* PhosphorIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35205833A7F7F9B25450D219 /* PhosphorIcon.swift */; };
@@ -162,6 +166,7 @@
 		049E1A52E52BD8E65520299D /* SpendDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpendDashboardView.swift; sourceTree = "<group>"; };
 		057C35E8B95A09A02CBB0993 /* SyncState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncState.swift; sourceTree = "<group>"; };
 		066FA711FE1C791E7B908A95 /* CardArtView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardArtView.swift; sourceTree = "<group>"; };
+		09AEBC7E4A5DAF292C75D189 /* ClerkSignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClerkSignInView.swift; sourceTree = "<group>"; };
 		10C0A795B7367E7B214BB2F7 /* DebtProjection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtProjection.swift; sourceTree = "<group>"; };
 		11EBB5518BF94A0E74BDDDE3 /* ConnectionSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionSettings.swift; sourceTree = "<group>"; };
 		12FF0EC1F3E17D23EEFF000E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -207,6 +212,7 @@
 		9E56074F386E40B1CBA9D38C /* SpendSummaryServicing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpendSummaryServicing.swift; sourceTree = "<group>"; };
 		9F0457DBDA5BF11829DABF68 /* MockDebtScenario.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockDebtScenario.swift; sourceTree = "<group>"; };
 		9F234FD4A37AC1D05C9AB6F8 /* BackendSpendSummaryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendSpendSummaryService.swift; sourceTree = "<group>"; };
+		9FF7F8853ED2E33E15DB7484 /* CardMaterial.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = CardMaterial.metal; sourceTree = "<group>"; };
 		A9AB669954EBDD3B3F9DA597 /* ExpenseOSWidgetProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseOSWidgetProvider.swift; sourceTree = "<group>"; };
 		AA907C95D8626CF508C55DD8 /* AccountRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountRowView.swift; sourceTree = "<group>"; };
 		AC2F9BCBF283695836E4C4A6 /* FinancialScore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinancialScore.swift; sourceTree = "<group>"; };
@@ -221,6 +227,7 @@
 		C1F8105400CEF1B36783A603 /* ExpenseOSUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ExpenseOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C2563E60C2392EA9EACE11CF /* ConnectedInstitution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectedInstitution.swift; sourceTree = "<group>"; };
 		CF9629BE657D145CF25CDD83 /* GlassCardModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassCardModifier.swift; sourceTree = "<group>"; };
+		D26C0CCD69CF9C648267BA5E /* ShaderLibrary+Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShaderLibrary+Card.swift"; sourceTree = "<group>"; };
 		D32888F1072223F396927534 /* ScoreCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreCardView.swift; sourceTree = "<group>"; };
 		D33998A6F6567E72A9CCD435 /* LedgerMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerMode.swift; sourceTree = "<group>"; };
 		D5C9A91FED633612143265A3 /* DebtSummaryServicing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtSummaryServicing.swift; sourceTree = "<group>"; };
@@ -240,6 +247,7 @@
 		F1EF814D765733477E7AC4E1 /* QuickConnectSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickConnectSheet.swift; sourceTree = "<group>"; };
 		F2D4EB6622AA46AA273B3F62 /* BackendDebtSummaryServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendDebtSummaryServiceTests.swift; sourceTree = "<group>"; };
 		F4780A1C678F1AFDFA5EF967 /* ExpenseOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ExpenseOS.entitlements; sourceTree = "<group>"; };
+		F59BBC98092992AD5223D5B0 /* ClerkSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClerkSession.swift; sourceTree = "<group>"; };
 		F5B4595DB63B74563FA6AB19 /* ExpenseOSTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ExpenseOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F9DBD7EA61E5C2830D3CC0F4 /* DebtProjectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtProjectionTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -372,7 +380,9 @@
 		34C4D795084E53A6AB3433F3 /* Shaders */ = {
 			isa = PBXGroup;
 			children = (
+				9FF7F8853ED2E33E15DB7484 /* CardMaterial.metal */,
 				44E025236BD57C95BB5A3E12 /* LiquidGlass.metal */,
+				D26C0CCD69CF9C648267BA5E /* ShaderLibrary+Card.swift */,
 				7D4BA3128E324A7C8CB6255F /* ShaderLibrary+LiquidGlass.swift */,
 			);
 			path = Shaders;
@@ -420,6 +430,7 @@
 		5BF888DD779E8A011D7D5056 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				D48D178CB9D3E3D1079A0293 /* Auth */,
 				3F2929F3A60974EDB3A38DED /* Connections */,
 				FCF2E0DB40B3B6BBD025FAF2 /* Dashboard */,
 				6616DF4968E1F2856202B0D5 /* Onboarding */,
@@ -512,6 +523,15 @@
 			path = Themes;
 			sourceTree = "<group>";
 		};
+		D48D178CB9D3E3D1079A0293 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				F59BBC98092992AD5223D5B0 /* ClerkSession.swift */,
+				09AEBC7E4A5DAF292C75D189 /* ClerkSignInView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
 		D61181A943B79F63FF7A0076 = {
 			isa = PBXGroup;
 			children = (
@@ -572,14 +592,14 @@
 			path = Dashboard;
 			sourceTree = "<group>";
 		};
-		"TEMP_7D25651D-9CA1-48D6-8346-3CC5C7AF4D84" /* Infrastructure */ = {
+		"TEMP_350804EA-758F-4748-BA18-D2774C830FEC" /* Infrastructure */ = {
 			isa = PBXGroup;
 			children = (
 			);
 			path = Infrastructure;
 			sourceTree = "<group>";
 		};
-		"TEMP_BE815EB6-E3F4-485C-A421-99D270C37899" /* Domain */ = {
+		"TEMP_5FCEB030-4156-472C-B542-73191918EDFF" /* Domain */ = {
 			isa = PBXGroup;
 			children = (
 			);
@@ -778,7 +798,10 @@
 				6EADE28DD5D9E48083E11F42 /* AccountRowView.swift in Sources */,
 				C9628B9EAC04353BE6C65020 /* AppTheme.swift in Sources */,
 				25B0C8F126911B10A5CA9AEE /* CardArtView.swift in Sources */,
+				D96E436F8920FA4DBD246C2E /* CardMaterial.metal in Sources */,
 				357EBDA1E2BA08F4BA945AB2 /* CategoryRowView.swift in Sources */,
+				9C49A95C27C40881F5E61E9D /* ClerkSession.swift in Sources */,
+				338420B12BB8872FCA51B25B /* ClerkSignInView.swift in Sources */,
 				9602D6AD58B695A234E82FDA /* ConnectionSettings.swift in Sources */,
 				6B67A846B4DF584B930EBCF2 /* ConnectionSettingsView.swift in Sources */,
 				7D695F664BCADD6F543ED9E4 /* DashboardHeroCardView.swift in Sources */,
@@ -798,6 +821,7 @@
 				FCE132131FB314CDB5AFECDD /* PlaidLinkController.swift in Sources */,
 				724ABB0EB4DCF1BEBAF3378D /* QuickConnectSheet.swift in Sources */,
 				4544D06ECEAD345ACBEDBE99 /* ScoreCardView.swift in Sources */,
+				DCFC42F6EC78CE7AD2DA9BD9 /* ShaderLibrary+Card.swift in Sources */,
 				229EB253ED81406C3795EBED /* ShaderLibrary+LiquidGlass.swift in Sources */,
 				FCD9963E5788987C17ECED41 /* SpendDashboardModel.swift in Sources */,
 				146753A2D37A63E5F7F0101B /* SpendDashboardView.swift in Sources */,
@@ -945,6 +969,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLERK_PUBLISHABLE_KEY = "";
 				CODE_SIGN_ENTITLEMENTS = ExpenseOS/App/ExpenseOS.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
@@ -1207,6 +1232,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLERK_PUBLISHABLE_KEY = "";
 				CODE_SIGN_ENTITLEMENTS = ExpenseOS/App/ExpenseOS.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (

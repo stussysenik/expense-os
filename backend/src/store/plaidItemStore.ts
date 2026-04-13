@@ -1,6 +1,21 @@
 import { eq } from "drizzle-orm";
 import { db, schema } from "../db/index.js";
 import type { PlaidLinkedItem } from "../domain/types.js";
+import { encryptToken, decryptToken, isEncryptedBlob } from "./tokenCrypto.js";
+
+/** AES-256-GCM key (hex). Set PLAID_TOKEN_ENCRYPTION_KEY in env to enable at-rest encryption. */
+const encryptionKey = process.env.PLAID_TOKEN_ENCRYPTION_KEY ?? null;
+
+function maybeEncrypt(token: string): string {
+	return encryptionKey ? encryptToken(token, encryptionKey) : token;
+}
+
+function maybeDecrypt(stored: string): string {
+	if (encryptionKey && isEncryptedBlob(stored)) {
+		return decryptToken(stored, encryptionKey);
+	}
+	return stored; // passthrough when key absent or token already plain
+}
 
 export interface PlaidItemStore {
         saveLinkedItem(item: PlaidLinkedItem): Promise<void>;
@@ -33,7 +48,7 @@ export class DbPlaidItemStore implements PlaidItemStore {
                         .values({
                                 id: crypto.randomUUID(),
                                 userId: item.userId,
-                                accessToken: item.accessToken,
+                                accessToken: maybeEncrypt(item.accessToken),
                                 itemId: item.itemId,
                                 institutionId: item.institutionId,
                                 institutionName: item.institutionName ?? null,
@@ -42,7 +57,7 @@ export class DbPlaidItemStore implements PlaidItemStore {
                         .onConflictDoUpdate({
                                 target: schema.plaidItems.itemId,
                                 set: {
-                                        accessToken: item.accessToken,
+                                        accessToken: maybeEncrypt(item.accessToken),
                                         institutionId: item.institutionId,
                                         institutionName:
                                                 item.institutionName ?? null,
@@ -58,7 +73,7 @@ export class DbPlaidItemStore implements PlaidItemStore {
                         .where(eq(schema.plaidItems.userId, userId));
                 return rows.map((row) => ({
                         userId: row.userId,
-                        accessToken: row.accessToken,
+                        accessToken: maybeDecrypt(row.accessToken),
                         itemId: row.itemId,
                         institutionId: row.institutionId,
                         institutionName: row.institutionName ?? undefined,

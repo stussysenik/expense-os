@@ -14,7 +14,7 @@ public struct BackendRuntimeConfiguration: Sendable, Equatable {
 
 public enum AppConfig {
     public static let appGroupID = "group.com.s3nik.expenseos.shared"
-    public static let apiBaseURL = URL(string: "http://192.168.1.159:3000")!
+    public static let apiBaseURL = URL(string: "http://localhost:3001")!
     private static let backendModeArgument = "-ExpenseOSBackendMode"
     private static let apiBaseURLArgument = "-ExpenseOSAPIBaseURL"
     private static let backendUserIDArgument = "-ExpenseOSBackendUserID"

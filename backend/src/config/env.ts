@@ -28,6 +28,15 @@ const envSchema = z
                 PLAID_WEBHOOK_URL: z.string().url().optional(),
                 KERNEL_URL: z.string().url().default("http://127.0.0.1:4100"),
                 KERNEL_ENABLED: z.coerce.boolean().default(false),
+                // Clerk — optional; when absent, middleware uses dev passthrough
+                CLERK_PUBLISHABLE_KEY: z.string().trim().optional(),
+                CLERK_SECRET_KEY: z.string().trim().optional(),
+                CLERK_JWKS_URL: z.string().url().optional(),
+                // AES-256-GCM key for Plaid access tokens (64 hex chars = 32 bytes)
+                PLAID_TOKEN_ENCRYPTION_KEY: z
+                        .string()
+                        .regex(/^[0-9a-fA-F]{64}$/, "Must be 64 hex characters")
+                        .optional(),
         })
         .superRefine((value, context) => {
                 const hasClientId = Boolean(value.PLAID_CLIENT_ID);

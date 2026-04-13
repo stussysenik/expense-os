@@ -129,7 +129,7 @@
       </BuildableProductRunnable>
       <CommandLineArguments>
          <CommandLineArgument
-            argument = "-ExpenseOSAPIBaseURL http://192.168.1.159:3000"
+            argument = "-ExpenseOSAPIBaseURL http://localhost:3001"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument

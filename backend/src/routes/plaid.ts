@@ -356,11 +356,81 @@ export async function registerPlaidRoutes(
 			"Plaid webhook received",
 		);
 
-		if (classification.action === "reauth_required" && transactionStore) {
+		if (classification.action === "reauth_required") {
 			app.log.warn(
 				{ itemId: classification.itemId, errorCode: classification.errorCode },
 				"Item requires re-authentication",
 			);
+		}
+
+		if (classification.action === "sync_transactions" && transactionStore) {
+			// Fire-and-forget: sync in background so webhook responds fast.
+			setImmediate(async () => {
+				try {
+					const allItems = await plaidItemStore.getLinkedItems(
+						classification.itemId,
+					);
+					const item = allItems.find(
+						(i) => i.itemId === classification.itemId,
+					);
+					if (!item) return;
+
+					const thirtyDaysAgo = new Date(
+						Date.now() - 30 * 24 * 60 * 60 * 1000,
+					)
+						.toISOString()
+						.slice(0, 10);
+					const today = new Date().toISOString().slice(0, 10);
+
+					const [institution, txns] = await Promise.all([
+						plaidGateway.getConnectedInstitution(item),
+						plaidGateway.getTransactions(item, thirtyDaysAgo, today),
+					]);
+
+					const accounts = institution.accounts.map((a) => ({
+						id: a.id,
+						plaidItemId: item.itemId,
+						displayName: a.displayName,
+						kind: a.kind,
+						currencyCode: a.currencyCode,
+						currentBalance:
+							a.currentBalance != null
+								? String(a.currentBalance)
+								: undefined,
+						creditLimit:
+							a.creditLimit != null
+								? String(a.creditLimit)
+								: undefined,
+						statementBalance:
+							a.statementBalance != null
+								? String(a.statementBalance)
+								: undefined,
+						minimumDue:
+							a.minimumDue != null ? String(a.minimumDue) : undefined,
+						dueDate: a.dueDate,
+						overdue: a.overdue,
+					}));
+
+					await Promise.all([
+						transactionStore.saveAccounts(item.userId, accounts),
+						transactionStore.saveTransactions(item.userId, txns),
+					]);
+
+					app.log.info(
+						{
+							itemId: classification.itemId,
+							accounts: accounts.length,
+							transactions: txns.length,
+						},
+						"Webhook sync completed",
+					);
+				} catch (err) {
+					app.log.error(
+						{ itemId: classification.itemId, err },
+						"Webhook sync failed",
+					);
+				}
+			});
 		}
 
 		return {

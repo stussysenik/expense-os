@@ -4,15 +4,13 @@ struct OnboardingView: View {
     @Binding var settings: ConnectionSettings
     var onComplete: () -> Void
 
-    @State private var step: Step = .welcome
+    @State private var step: Step = .signIn
+    @State private var session = ClerkSession()
     @State private var plaidLinkController: PlaidLinkController?
     @State private var isConnecting = false
     @State private var errorMessage: String?
 
-    private enum Step {
-        case welcome
-        case connect
-    }
+    private enum Step { case signIn, backend, connect }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -37,15 +35,15 @@ struct OnboardingView: View {
         }
     }
 
+    // MARK: - Branding
+
     private var branding: some View {
         VStack(spacing: 16) {
             PhosphorIcon.CreditCard()
                 .fill(.primary.opacity(0.8))
                 .frame(width: 64, height: 64)
-
             Text("ExpenseOS")
                 .font(.largeTitle.weight(.bold))
-
             Text("Connect your bank to see real-time\nbalances, spending, and scores.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
@@ -53,32 +51,31 @@ struct OnboardingView: View {
         }
     }
 
+    // MARK: - Steps
+
     @ViewBuilder
     private var currentStep: some View {
         switch step {
-        case .welcome:
-            welcomeStep
+        case .signIn:
+            ClerkSignInView(session: session) {
+                // Populate userId from Clerk JWT sub claim, then advance.
+                if let uid = session.userID { settings.userID = uid }
+                step = .backend
+            }
+        case .backend:
+            backendStep
         case .connect:
             connectStep
         }
     }
 
-    private var welcomeStep: some View {
+    private var backendStep: some View {
         VStack(spacing: 16) {
             VStack(spacing: 12) {
                 LabeledContent("Backend URL") {
                     TextField("https://...", text: $settings.apiBaseURL)
                         .textContentType(.URL)
                         .keyboardType(.URL)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                        .multilineTextAlignment(.trailing)
-                }
-
-                Divider()
-
-                LabeledContent("User ID") {
-                    TextField("demo-user", text: $settings.userID)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                         .multilineTextAlignment(.trailing)
@@ -128,11 +125,13 @@ struct OnboardingView: View {
             .buttonStyle(.borderedProminent)
             .disabled(isConnecting)
 
-            Button("Back") { step = .welcome }
+            Button("Back") { step = .backend }
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
     }
+
+    // MARK: - Helpers
 
     private var showingError: Binding<Bool> {
         Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })
@@ -166,7 +165,6 @@ struct OnboardingView: View {
             onComplete()
         }
 
-        // If we get here without onComplete firing, Plaid was dismissed
         if let error = controller.errorMessage {
             errorMessage = error
         }

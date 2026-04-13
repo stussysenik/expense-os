@@ -1,10 +1,14 @@
 import SwiftUI
 import ExpenseOSCore
 
-/// Apple Wallet-style card art showing issuer branding, product name, and sync status.
+/// Apple Wallet-style card art with optional Metal GPU shader for featured issuers.
 ///
-/// Uses `CardDesign.forIssuer(_:)` to pick brand-appropriate gradients.
-/// The card maintains the standard credit card aspect ratio (85.6 x 53.98 mm).
+/// - Discovery Student: holographic rainbow cassette shader.
+/// - Amex Blue Cash:   electric-blue metallic sweep shader.
+/// - Bilt 2.0:         brushed graphite + iridescent logo shader.
+/// - All others:       static linear gradient (no shader cost).
+///
+/// Credit card aspect ratio: 85.6 × 53.98 mm ≈ 1.586 : 1.
 struct CardArtView: View {
     let issuerName: String
     let productName: String
@@ -19,51 +23,92 @@ struct CardArtView: View {
     }
 
     var body: some View {
-        // Credit card aspect ratio: 85.6mm × 53.98mm ≈ 1.586:1
         ZStack(alignment: .topLeading) {
-            // Background gradient
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(
-                    LinearGradient(
-                        colors: [design.gradientStart, design.gradientEnd],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-
-            // Content
-            VStack(alignment: .leading, spacing: 0) {
-                // Issuer name at top
-                Text(issuerName)
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(design.accentColor)
-
-                Spacer()
-
-                // Product name in center-bottom area
-                Text(productName)
-                    .font(.headline.weight(.semibold))
-                    .foregroundStyle(design.textColor)
-
-                Spacer()
-                    .frame(height: 8)
-
-                // Sync status at bottom
-                HStack {
-                    Spacer()
-                    StatusPillView(
-                        title: syncState.displayTitle,
-                        systemImage: syncState.systemImage,
-                        tint: syncState.tint
-                    )
-                    .opacity(0.8)
-                }
-            }
-            .padding(16)
+            cardBackground
+            cardContent
         }
         .aspectRatio(1.586, contentMode: .fit)
-        .shadow(color: .black.opacity(0.15), radius: 8, x: 0, y: 4)
+        .shadow(color: .black.opacity(0.20), radius: 10, x: 0, y: 5)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(issuerName) \(productName)")
+    }
+
+    // MARK: - Background
+
+    @ViewBuilder
+    private var cardBackground: some View {
+        let gradient = LinearGradient(
+            colors: [design.gradientStart, design.gradientEnd],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+
+        switch design.shaderKind {
+        case .gradient:
+            shape.fill(gradient)
+
+        case .holographic:
+            TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: false)) { tl in
+                let time = Float(tl.date.timeIntervalSinceReferenceDate)
+                shape.fill(gradient)
+                    .visualEffect { content, proxy in
+                        content.colorEffect(
+                            CardShaders.holographic(size: proxy.size, time: time)
+                        )
+                    }
+            }
+
+        case .metallic:
+            TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: false)) { tl in
+                let time = Float(tl.date.timeIntervalSinceReferenceDate)
+                shape.fill(gradient)
+                    .visualEffect { content, proxy in
+                        content.colorEffect(
+                            CardShaders.metallic(size: proxy.size, time: time)
+                        )
+                    }
+            }
+
+        case .brushed:
+            TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: false)) { tl in
+                let time = Float(tl.date.timeIntervalSinceReferenceDate)
+                shape.fill(gradient)
+                    .visualEffect { content, proxy in
+                        content.colorEffect(
+                            CardShaders.brushed(size: proxy.size, time: time)
+                        )
+                    }
+            }
+        }
+    }
+
+    // MARK: - Content overlay (always static, on top of shader)
+
+    private var cardContent: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(issuerName)
+                .font(.caption.weight(.medium))
+                .foregroundStyle(design.accentColor)
+
+            Spacer()
+
+            Text(productName)
+                .font(.headline.weight(.semibold))
+                .foregroundStyle(design.textColor)
+
+            Spacer().frame(height: 8)
+
+            HStack {
+                Spacer()
+                StatusPillView(
+                    title: syncState.displayTitle,
+                    systemImage: syncState.systemImage,
+                    tint: syncState.tint
+                )
+                .opacity(0.85)
+            }
+        }
+        .padding(16)
     }
 }

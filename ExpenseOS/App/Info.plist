@@ -6,7 +6,11 @@
 	<dict>
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
 	</dict>
+	<key>ClerkPublishableKey</key>
+	<string>$(CLERK_PUBLISHABLE_KEY)</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>ExpenseOS connects to your local development server to sync financial data.</string>
 	<key>NSBonjourServices</key>
