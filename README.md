@@ -17,11 +17,11 @@ US-first via Plaid. Live data when linked, mock data until then.
 
 ## Status
 
-**Working** — ledger dashboard, widget, Plaid link flow, server-side token management, persistent storage (PostgreSQL + Drizzle ORM)
+**Working** — ledger dashboard, widget, Plaid link flow, server-side token management, persistent storage (PostgreSQL + Drizzle ORM), 9 backend API endpoints, webhook classification, update-mode re-auth, 39 passing tests
 
-**In progress** — Plaid production migration (Limited Production + full Production access requested), OAuth institutions, webhook refresh
+**In progress** (`feat/plaid-live-auth`) — Plaid development mode approved for real bank testing. Gateway fully functional against sandbox. Awaiting: development secret for real banks, OAuth redirect URI registration, iOS→backend Link wiring
 
-**Pending Plaid approval** — Limited Production keys (free, real bank connections) and full Production access (OAuth institutions like Chase, BofA, Wells Fargo). Security questionnaire and risk diligence submitted 2026-04-06.
+**Blocked** — Full Production access for OAuth institutions (Chase, BofA, Wells Fargo) pending Plaid approval. Security questionnaire submitted 2026-04-06.
 
 ## Run
 

@@ -5,6 +5,7 @@ public enum ProviderKind: String, Codable, Equatable, Sendable {
     case mx
     case direct
     case manual
+    case psd2
 
     public var displayTitle: String {
         switch self {
@@ -16,6 +17,8 @@ public enum ProviderKind: String, Codable, Equatable, Sendable {
             "Direct"
         case .manual:
             "Manual"
+        case .psd2:
+            "PSD2"
         }
     }
 }

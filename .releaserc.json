@@ -1,6 +1,7 @@
 {
   "branches": [
-    "main"
+    "main",
+    { "name": "feat/*", "prerelease": "${name.replace(/^feat\\//, '')}" }
   ],
   "plugins": [
     "@semantic-release/commit-analyzer",

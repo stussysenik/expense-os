@@ -9,7 +9,7 @@ export const mockInstitutionsByUser: Record<string, ConnectedInstitution[]> = {
     {
       id: "amex",
       displayName: "American Express",
-      issuerName: "Gold Card",
+      issuerName: "Amex Blue Cash",
       provider: "plaid",
       syncState: "live",
       lastSuccessfulRefresh: isoDate(-120),
@@ -32,7 +32,7 @@ export const mockInstitutionsByUser: Record<string, ConnectedInstitution[]> = {
     {
       id: "bofa",
       displayName: "Bank of America",
-      issuerName: "Travel Rewards",
+      issuerName: "Discover Student",
       provider: "plaid",
       syncState: "live",
       lastSuccessfulRefresh: isoDate(-450),

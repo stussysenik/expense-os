@@ -22,31 +22,50 @@ struct ConnectionSettings: Equatable {
     static let apiBaseURLKey = "expenseos.api-base-url"
     static let backendUserIDKey = "expenseos.backend.user-id"
     static let backendPollIntervalKey = "expenseos.backend.poll-interval-seconds"
+    static let themeKey = "expenseos.theme"
+    static let ledgerModeKey = "expenseos.ledger-mode"
+    static let onboardingCompleteKey = "expenseos.onboarding-complete"
 
     var mode: ConnectionMode
     var apiBaseURL: String
     var userID: String
     var pollIntervalSeconds: String
+    var theme: ThemeKind
+    var ledgerMode: LedgerMode
+    var hasCompletedOnboarding: Bool
 
     init(
         mode: ConnectionMode = .mock,
         apiBaseURL: String = AppConfig.apiBaseURL.absoluteString,
         userID: String = "demo-user",
-        pollIntervalSeconds: String = "60"
+        pollIntervalSeconds: String = "60",
+        theme: ThemeKind = .standard,
+        ledgerMode: LedgerMode = .credit,
+        hasCompletedOnboarding: Bool = false
     ) {
         self.mode = mode
         self.apiBaseURL = apiBaseURL
         self.userID = userID
         self.pollIntervalSeconds = pollIntervalSeconds
+        self.theme = theme
+        self.ledgerMode = ledgerMode
+        self.hasCompletedOnboarding = hasCompletedOnboarding
     }
 
     static func load(userDefaults: UserDefaults = .standard) -> Self {
+        let theme = ThemeKind(rawValue: userDefaults.string(forKey: themeKey) ?? "") ?? .standard
+        let ledgerMode = LedgerMode(rawValue: userDefaults.string(forKey: ledgerModeKey) ?? "") ?? .credit
+        let onboardingComplete = userDefaults.bool(forKey: onboardingCompleteKey)
+
         if let configuration = AppConfig.backendConfiguration(userDefaults: userDefaults) {
             return ConnectionSettings(
                 mode: .live,
                 apiBaseURL: configuration.baseURL.absoluteString,
                 userID: configuration.userID,
-                pollIntervalSeconds: String(Int(configuration.pollInterval))
+                pollIntervalSeconds: String(Int(configuration.pollInterval)),
+                theme: theme,
+                ledgerMode: ledgerMode,
+                hasCompletedOnboarding: true
             )
         }
 
@@ -59,7 +78,10 @@ struct ConnectionSettings: Equatable {
             mode: mode,
             apiBaseURL: apiBaseURL,
             userID: userID,
-            pollIntervalSeconds: pollIntervalSeconds
+            pollIntervalSeconds: pollIntervalSeconds,
+            theme: theme,
+            ledgerMode: ledgerMode,
+            hasCompletedOnboarding: onboardingComplete
         )
     }
 
@@ -68,6 +90,9 @@ struct ConnectionSettings: Equatable {
         userDefaults.set(apiBaseURL, forKey: Self.apiBaseURLKey)
         userDefaults.set(userID, forKey: Self.backendUserIDKey)
         userDefaults.set(pollIntervalSeconds, forKey: Self.backendPollIntervalKey)
+        userDefaults.set(theme.rawValue, forKey: Self.themeKey)
+        userDefaults.set(ledgerMode.rawValue, forKey: Self.ledgerModeKey)
+        userDefaults.set(hasCompletedOnboarding, forKey: Self.onboardingCompleteKey)
     }
 
     func runtimeConfiguration() -> BackendRuntimeConfiguration? {

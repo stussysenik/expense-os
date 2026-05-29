@@ -1,5 +1,5 @@
 export type ProviderKind = "plaid" | "mx" | "manual" | "direct";
-export type AccountKind = "charge_card" | "credit_card" | "line_of_credit" | "loan";
+export type AccountKind = "charge_card" | "credit_card" | "line_of_credit" | "loan" | "debit_card" | "checking_account";
 export type SyncState = "live" | "background" | "stale" | "reauth_required";
 export type FreshnessStatus = "live" | "recent" | "delayed" | "stale";
 export type ScoreKind = "debt_pressure" | "bureau_fico" | "bureau_vantagescore" | "cashflow_risk";
@@ -116,4 +116,47 @@ export interface PlaidLinkedItem {
   institutionId: string;
   institutionName?: string;
   linkedAt: string;
+}
+
+export type VelocityTrend = "increasing" | "stable" | "decreasing";
+
+export interface Transaction {
+  id: string;
+  accountId: string;
+  amount: number;
+  currencyCode: string;
+  description: string;
+  merchantName?: string;
+  categoryId?: string;
+  categoryLabel?: string;
+  timestamp: string;
+}
+
+export interface CategoryBreakdown {
+  id: string;
+  label: string;
+  total: number;
+  transactionCount: number;
+  percentage: number;
+}
+
+export interface SpendRollup {
+  currencyCode: string;
+  totalSpent: number;
+  periodStart: string;
+  periodEnd: string;
+  dailyAverage: number;
+  velocityTrend: VelocityTrend;
+  institutionCount: number;
+  accountCount: number;
+  transactionCount: number;
+}
+
+export interface SpendSnapshot {
+  userId: string;
+  generatedAt: string;
+  rollup: SpendRollup;
+  freshness: DataFreshness;
+  institutions: ConnectedInstitution[];
+  categories: CategoryBreakdown[];
 }

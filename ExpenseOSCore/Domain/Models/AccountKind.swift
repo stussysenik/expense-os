@@ -5,6 +5,8 @@ public enum AccountKind: String, Codable, Equatable, Sendable {
     case creditCard
     case lineOfCredit
     case loan
+    case debitCard
+    case checkingAccount
 
     public var displayTitle: String {
         switch self {
@@ -16,6 +18,10 @@ public enum AccountKind: String, Codable, Equatable, Sendable {
             "Line of credit"
         case .loan:
             "Loan"
+        case .debitCard:
+            "Debit card"
+        case .checkingAccount:
+            "Checking account"
         }
     }
 }

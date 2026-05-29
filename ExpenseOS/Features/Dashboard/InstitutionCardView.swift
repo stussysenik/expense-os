@@ -6,19 +6,12 @@ struct InstitutionCardView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .firstTextBaseline, spacing: 12) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(institution.issuerName)
-                        .font(.title3.weight(.semibold))
+            CardArtView(institution: institution)
 
-                    Text(institution.displayName)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-
+            HStack(alignment: .firstTextBaseline) {
                 Spacer()
 
-                VStack(alignment: .trailing, spacing: 8) {
+                VStack(alignment: .trailing, spacing: 4) {
                     Text(institution.totalOwed, format: .currency(code: institution.currencyCode))
                         .font(.title3.weight(.semibold))
                         .monospacedDigit()
@@ -29,20 +22,12 @@ struct InstitutionCardView: View {
                 }
             }
 
-            HStack(spacing: 12) {
-                StatusPillView(
-                    title: institution.syncState.displayTitle,
-                    systemImage: institution.syncState.systemImage,
-                    tint: institution.syncState.tint
-                )
+            Divider()
 
-                Spacer()
-
-                if let nextDueDate = institution.nextDueDate {
-                    Text("Due \(nextDueDate.formatted(.dateTime.month(.abbreviated).day().year()))")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
+            if let nextDueDate = institution.nextDueDate {
+                Text("Due \(nextDueDate.formatted(.dateTime.month(.abbreviated).day().year()))")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
 
             Divider()
