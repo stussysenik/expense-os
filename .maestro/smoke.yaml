@@ -3,6 +3,14 @@ appId: com.s3nik.expenseos
 - launchApp:
     clearState: true
 - waitForAnimationToEnd
+- tapOn:
+    id: "auth.email"
+- inputText: "spike@expenseos.dev"
+- tapOn:
+    id: "auth.password"
+- inputText: "Password123"
+- tapOn:
+    id: "auth.submit"
 - assertVisible: "Total owed now"
 - assertVisible: "Institutions"
 - assertVisible: "American Express"

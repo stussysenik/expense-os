@@ -1,5 +1,13 @@
 # ExpenseOS Architecture
 
+> **Current architecture (2026 — secure finance hub).** The production backend is **Convex** (`convex/`), not Fastify. The connector-first principles below still hold; only the runtime changed. On Convex:
+> - **Auth + 2FA** — hashed opaque session tokens, PBKDF2 password hashing, TOTP second factor + recovery codes, per-account lockout, and aal2 gating on every financial query/action.
+> - **Plaid** — reached from Convex V8 actions via `fetch`; access tokens are AES-256-GCM envelope-encrypted at rest and decrypted only transiently. The iOS connect flow calls `plaid:createLinkToken` / `plaid:exchangePublicToken`.
+> - **Sync + projection** — incremental `/transactions/sync` (per-item cursor, 24-month retention) driven by signature-verified Plaid webhooks; the reactive `dashboard:snapshot` query unifies debt + spend + the derived Debt Pressure score, and `payments:plan` projects the payment plan.
+> - **Fastify** (`backend/`) is retired from production data paths and kept only as an optional local Plaid sandbox harness.
+>
+> The remainder of this document describes the original connector-first design and the still-current domain/projection model. See [`openspec/changes/build-secure-finance-hub/`](../openspec/changes/build-secure-finance-hub/) for the Convex migration's design and tasks.
+
 ## Decision
 
 Build `ExpenseOS` as a native SwiftUI + WidgetKit client on top of a connector-first backend:

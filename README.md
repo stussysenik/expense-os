@@ -8,20 +8,20 @@ SwiftUI debt dashboard. Shows the total you owe, which cards hold it, when each 
 
 ## What it is
 
-- **App** — SwiftUI ledger with totals, card names, due dates, and balances
+- **App** — SwiftUI dashboard with totals, card names, due dates, balances, spend, a derived score, and a payment plan
 - **Widget** — same snapshot, at a glance
 - **Core** — shared domain models in `ExpenseOSCore`
-- **Backend** — TypeScript API for Plaid integration and snapshot projection
+- **Backend** — Convex (TypeScript): auth + 2FA, encrypted Plaid integration, transaction sync, and reactive projection
 
 US-first via Plaid. Live data when linked, mock data until then.
 
 ## Status
 
-**Working** — ledger dashboard, widget, Plaid link flow, server-side token management, persistent storage (PostgreSQL + Drizzle ORM)
+**Working** — Convex secure finance hub: account auth + TOTP 2FA, AES-256-encrypted Plaid link/exchange, incremental transaction sync (24-month retention), server-side spend aggregation + derived Debt Pressure score, forward-ordered payment plan, and signature-verified Plaid webhooks. Backend suite green (`vitest`), iOS builds on the simulator.
 
-**In progress** — Plaid production migration (Limited Production + full Production access requested), OAuth institutions, webhook refresh
+**In progress** — production cutover: live Plaid sandbox end-to-end validation, Maestro E2E, and widget surfacing of spend/score/next-payment (pending the app-group entitlement fix).
 
-**Pending Plaid approval** — Limited Production keys (free, real bank connections) and full Production access (OAuth institutions like Chase, BofA, Wells Fargo). Security questionnaire and risk diligence submitted 2026-04-06.
+**Legacy** — the Fastify backend (`backend/`) is retired from production paths and kept only as an optional local Plaid sandbox harness.
 
 ## Run
 
@@ -29,26 +29,25 @@ US-first via Plaid. Live data when linked, mock data until then.
 xcodegen generate
 ```
 
-```sh
-xcodebuild -project ExpenseOS.xcodeproj -scheme ExpenseOS \
-  -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
-  CODE_SIGNING_ALLOWED=NO build
-```
+Build / run / test the app on a simulator (FlowDeck wraps xcodebuild + simctl):
 
 ```sh
-xcodebuild -project ExpenseOS.xcodeproj -scheme ExpenseOS \
-  -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
-  CODE_SIGNING_ALLOWED=NO test
+flowdeck build --scheme ExpenseOS --simulator "iPhone 17 Pro Max"
+flowdeck run   --scheme ExpenseOS --simulator "iPhone 17 Pro Max"
 ```
+
+Backend (Convex) — keep the dev watcher running so functions stay in sync:
 
 ```sh
-cd backend && npm install && npm run dev
+npx convex dev      # watcher + local deployment
+npx vitest run      # backend tests
 ```
 
-Plaid credentials go in `.env.local` at the repo root.
-Required: `PLAID_CLIENT_ID`, `PLAID_SECRET`.
-Set `PLAID_ENV` to `sandbox` (default), or `production` for real bank connections.
-Optional: `PLAID_REDIRECT_URI`, `PLAID_WEBHOOK_URL`, `DATABASE_URL`.
+Convex env (set with `npx convex env set <KEY> <VALUE>`):
+Required: `ENCRYPTION_MASTER_KEY` (envelope-encryption master key).
+For live Plaid: `PLAID_ENV` (`sandbox` default), `PLAID_CLIENT_ID`, `PLAID_SECRET`.
+Optional: `PLAID_REDIRECT_URI`, `PLAID_WEBHOOK_URL` (`<CONVEX_SITE_URL>/plaid/webhook`), `RESEND_API_KEY` (email; logs to console if unset).
+Without Plaid credentials the backend runs a deterministic mock gateway.
 
 ## Structure
 
@@ -57,7 +56,9 @@ ExpenseOS/        App and SwiftUI views
 ExpenseOSCore/    Domain models, projection, services
 ExpenseOSWidget/  WidgetKit extension
 ExpenseOSTests/   Unit tests
-backend/          Fastify API, Plaid routes, snapshot store
+convex/           Convex backend: auth, 2FA, Plaid, sync, snapshot, payments
+backend/          Legacy Fastify API (optional local Plaid sandbox harness)
+openspec/         Specs and change proposals
 docs/             Architecture, scoring, flow references
 ```
 

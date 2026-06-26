@@ -112,7 +112,7 @@ final class PlaidLinkController {
     }
 }
 
-private enum PlaidPresentationContext {
+enum PlaidPresentationContext {
     @MainActor
     static func topViewController() -> UIViewController? {
         let activeScene = UIApplication.shared.connectedScenes

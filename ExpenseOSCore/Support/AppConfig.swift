@@ -15,6 +15,14 @@ public struct BackendRuntimeConfiguration: Sendable, Equatable {
 public enum AppConfig {
     public static let appGroupID = "group.com.s3nik.expenseos.shared"
     public static let apiBaseURL = URL(string: "https://api.expenseos.app")!
+    #if targetEnvironment(simulator)
+    public static let defaultConvexDeploymentURL = "http://127.0.0.1:3210"
+    #else
+    // Physical device needs the Mac's local network IP to reach the convex dev server
+    public static let defaultConvexDeploymentURL = "http://192.168.1.149:3210"
+    #endif
+    private static let convexURLArgument = "-ExpenseOSConvexURL"
+    private static let convexURLDefaultsKey = "expenseos.convex.url"
     private static let backendModeArgument = "-ExpenseOSBackendMode"
     private static let apiBaseURLArgument = "-ExpenseOSAPIBaseURL"
     private static let backendUserIDArgument = "-ExpenseOSBackendUserID"
@@ -85,6 +93,24 @@ public enum AppConfig {
             userID: userID,
             pollInterval: max(15, pollInterval)
         )
+    }
+
+
+
+    /// Convex deployment URL the spike connects to; defaults to the local dev backend.
+    public static func convexDeploymentURL(
+        environment: [String: String] = ProcessInfo.processInfo.environment,
+        arguments: [String] = ProcessInfo.processInfo.arguments,
+        userDefaults: UserDefaults = .standard
+    ) -> String {
+        stringValue(
+            environmentKey: "EXPENSEOS_CONVEX_URL",
+            argumentKey: convexURLArgument,
+            defaultsKey: convexURLDefaultsKey,
+            environment: environment,
+            arguments: arguments,
+            userDefaults: userDefaults
+        ) ?? defaultConvexDeploymentURL
     }
 
     private static func stringValue(
