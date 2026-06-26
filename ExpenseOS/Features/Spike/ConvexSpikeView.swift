@@ -24,24 +24,19 @@ struct ConvexSpikeView: View {
             Group {
                 switch model.state {
                 case .connecting:
-                    ProgressView("Connecting to Convex…")
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .accessibilityIdentifier("spike.connecting")
-                case .failed(let message):
-                    ContentUnavailableView {
-                        Label("Convex unreachable", systemImage: "wifi.exclamationmark")
-                    } description: {
-                        Text(message)
-                            .font(.footnote)
-                            .monospaced()
-                    }
-                    .accessibilityIdentifier("spike.failed")
+                    DashboardSkeleton()
+                case .failed(let message, let attempt):
+                    failed(message: message, attempt: attempt)
                 case .loaded(let snapshot):
-                    loaded(snapshot)
+                    if snapshot.cards.isEmpty {
+                        emptyState
+                    } else {
+                        loaded(snapshot)
+                    }
                 }
             }
             .background(AppTheme.dashboardBackground.ignoresSafeArea())
-            .navigationTitle("Convex · Live")
+            .navigationTitle("Overview")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -116,17 +111,79 @@ struct ConvexSpikeView: View {
         HStack(spacing: 8) {
             Circle()
                 .fill(.green)
-                .frame(width: 8, height: 8)
-            Text("LIVE FROM CONVEX")
-                .font(.caption2.weight(.bold))
-                .tracking(0.5)
+                .frame(width: 7, height: 7)
+            Text("Live")
+                .font(.caption2.weight(.semibold))
             Spacer()
-            Text("reactive · per-account")
+            Text("auto-synced")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
         }
         .foregroundStyle(.secondary)
         .accessibilityIdentifier("spike.live-badge")
+    }
+
+    /// First-run state: authenticated but no accounts linked yet. The whole screen
+    /// is the call to action rather than an empty $0 dashboard.
+    private var emptyState: some View {
+        VStack(spacing: 20) {
+            Image(systemName: "creditcard")
+                .font(.system(size: 40, weight: .light))
+                .foregroundStyle(.secondary)
+            VStack(spacing: 6) {
+                Text("No cards connected yet")
+                    .font(.title3.weight(.semibold))
+                Text("Link a card to see what you owe, your spend, and what's due next — all in one number.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Button {
+                Task { await linkController.startLink() }
+            } label: {
+                HStack(spacing: 8) {
+                    if linkController.isLinking {
+                        ProgressView().controlSize(.small)
+                    } else {
+                        Image(systemName: "plus")
+                    }
+                    Text(linkController.isLinking ? "Connecting…" : "Connect a card")
+                        .fontWeight(.semibold)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(linkController.isLinking)
+            .accessibilityIdentifier("spike.empty.connect-button")
+        }
+        .padding(.horizontal, 40)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .accessibilityIdentifier("spike.empty")
+    }
+
+    /// Terminal failure after the durable retry budget is spent. The data layer has
+    /// already retried with backoff; this is the manual escape hatch.
+    private func failed(message: String, attempt: Int) -> some View {
+        ContentUnavailableView {
+            Label("Can't reach your data", systemImage: "wifi.exclamationmark")
+        } description: {
+            VStack(spacing: 6) {
+                Text(message)
+                    .font(.footnote)
+                Text("Retried \(attempt) times.")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+            }
+        } actions: {
+            Button("Try again") {
+                Task { await model.retry() }
+            }
+            .buttonStyle(.borderedProminent)
+            .accessibilityIdentifier("spike.failed.retry-button")
+        }
+        .accessibilityIdentifier("spike.failed")
     }
 
     private func hero(_ snapshot: ConvexSnapshot) -> some View {

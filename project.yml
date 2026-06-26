@@ -7,7 +7,7 @@ options:
 
 settings:
   base:
-    SWIFT_VERSION: 6.0
+    SWIFT_VERSION: 5.10
     DEVELOPMENT_TEAM: Q7M42X7722
     PRODUCT_NAME: $(TARGET_NAME)
     CURRENT_PROJECT_VERSION: 1
@@ -19,7 +19,10 @@ packages:
     exactVersion: 0.8.1
   ComposableArchitecture:
     url: https://github.com/pointfreeco/swift-composable-architecture
-    exactVersion: 1.10.0
+    exactVersion: 1.26.0
+  SwiftSyntax:
+    url: https://github.com/swiftlang/swift-syntax
+    from: 600.0.0
 
 targets:
   ExpenseOSCore:
@@ -28,9 +31,6 @@ targets:
     deploymentTarget: "18.0"
     sources:
       - ExpenseOSCore
-    dependencies:
-      - package: ComposableArchitecture
-        product: ComposableArchitecture
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.s3nik.expenseos.core
@@ -47,8 +47,6 @@ targets:
       - framework: Vendor/LinkKit.xcframework
       - package: ConvexMobile
         product: ConvexMobile
-      - package: ComposableArchitecture
-        product: ComposableArchitecture
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.s3nik.expenseos

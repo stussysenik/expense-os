@@ -1,5 +1,6 @@
 import Combine
 import ConvexMobile
+import Foundation
 import Observation
 
 /// One credit-card line from the `dashboard:snapshot` Convex query.
@@ -76,33 +77,91 @@ final class ConvexSpikeModel {
     enum State: Equatable {
         case connecting
         case loaded(ConvexSnapshot)
-        case failed(String)
+        /// Terminal: the retry budget was exhausted. `attempt` is how many
+        /// consecutive failures we tolerated before giving up (shown to the user).
+        case failed(message: String, attempt: Int)
     }
 
     private(set) var state: State = .connecting
+    /// True once a snapshot has rendered at least once. While true, reconnect
+    /// attempts stay silent — we keep the last good data on screen instead of
+    /// flashing the skeleton — which is the durable-execution stance: a transient
+    /// gap is not a user-visible failure.
+    private(set) var hasLoaded = false
+
     private let client: ConvexClient
     private let token: String
+    private let retryPolicy: RetryPolicy
+    private var isObserving = false
 
-    init(client: ConvexClient, token: String) {
+    init(client: ConvexClient, token: String, retryPolicy: RetryPolicy = .default) {
         self.client = client
         self.token = token
+        self.retryPolicy = retryPolicy
     }
 
-    /// Subscribes to the live, user-scoped query and applies each new value to
-    /// `state`. Returns when the enclosing task is cancelled (view disappears) or
-    /// the stream errors.
+    /// Durable subscription loop. A healthy stream resets the backoff budget; a
+    /// transient error (or an unexpected stream close) backs off with jittered
+    /// exponential delay and re-subscribes, leaving the last snapshot visible.
+    /// Only after `maxAttempts` consecutive failures do we surface a terminal
+    /// `.failed`, recoverable via `retry()`. Reentrancy-guarded so the view's
+    /// `.task` and a manual retry can't run two loops at once.
     func observe() async {
-        do {
-            let values = client
-                .subscribe(to: "dashboard:snapshot", with: ["token": token], yielding: ConvexSnapshot.self)
-                .values
-            for try await snapshot in values {
-                state = .loaded(snapshot)
-            }
-        } catch is CancellationError {
-            // Expected on view dismissal; leave the last value in place.
-        } catch {
-            state = .failed(String(describing: error))
+        guard !isObserving else { return }
+        isObserving = true
+        defer { isObserving = false }
+
+        if case .failed = state {
+            state = hasLoaded ? state : .connecting
         }
+
+        var attempt = 0
+        while !Task.isCancelled {
+            var errored = false
+            do {
+                let values = client
+                    .subscribe(to: "dashboard:snapshot", with: ["token": token], yielding: ConvexSnapshot.self)
+                    .values
+                for try await snapshot in values {
+                    attempt = 0 // healthy data resets the backoff budget
+                    hasLoaded = true
+                    state = .loaded(snapshot)
+                }
+            } catch is CancellationError {
+                return
+            } catch {
+                errored = true
+                attempt += 1
+                guard attempt <= retryPolicy.maxAttempts else {
+                    state = .failed(message: Self.message(from: error), attempt: attempt)
+                    return
+                }
+                if !hasLoaded { state = .connecting }
+            }
+
+            if Task.isCancelled { return }
+
+            // A normal close (no error) also backs off, so a flapping stream can't
+            // hot-loop re-subscriptions.
+            if !errored {
+                attempt += 1
+                if attempt > retryPolicy.maxAttempts { return }
+            }
+            try? await Task.sleep(for: retryPolicy.delay(forAttempt: attempt))
+        }
+    }
+
+    /// Re-enter the durable loop after a terminal failure.
+    func retry() async {
+        await observe()
+    }
+
+    /// Prefer the server-provided `ConvexError` message over a raw transport error.
+    private static func message(from error: Error) -> String {
+        if case let ClientError.ConvexError(data) = error {
+            let trimmed = data.trimmingCharacters(in: CharacterSet(charactersIn: "\""))
+            if !trimmed.isEmpty { return trimmed }
+        }
+        return "Couldn't reach the server. Check your connection and try again."
     }
 }

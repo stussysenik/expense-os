@@ -15,12 +15,11 @@ public struct BackendRuntimeConfiguration: Sendable, Equatable {
 public enum AppConfig {
     public static let appGroupID = "group.com.s3nik.expenseos.shared"
     public static let apiBaseURL = URL(string: "https://api.expenseos.app")!
-    #if targetEnvironment(simulator)
-    public static let defaultConvexDeploymentURL = "http://127.0.0.1:3210"
-    #else
-    // Physical device needs the Mac's local network IP to reach the convex dev server
-    public static let defaultConvexDeploymentURL = "http://192.168.1.149:3210"
-    #endif
+    // Cloud Convex deployment (team: senik, project: expense-os). HTTPS works the
+    // same from simulator and physical device — no local-network IP, no ATS exception.
+    // Override per-run with -ExpenseOSConvexURL / EXPENSEOS_CONVEX_URL when pointing
+    // at a local `npx convex dev` backend.
+    public static let defaultConvexDeploymentURL = "https://adventurous-chickadee-130.convex.cloud"
     private static let convexURLArgument = "-ExpenseOSConvexURL"
     private static let convexURLDefaultsKey = "expenseos.convex.url"
     private static let backendModeArgument = "-ExpenseOSBackendMode"
