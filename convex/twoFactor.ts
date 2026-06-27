@@ -54,7 +54,9 @@ export const enrollTotp = mutation({
       totpEnabled: false
     });
 
-    return { secret, otpauthUri: otpauthUri(secret, user.email) };
+    // TOTP enrollment is an email/password flow; fall back to phone/app name as
+    // the authenticator label for the (rare) account without an email.
+    return { secret, otpauthUri: otpauthUri(secret, user.email ?? user.phoneNumber ?? "ExpenseOS") };
   }
 });
 

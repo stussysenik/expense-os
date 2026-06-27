@@ -1,0 +1,5 @@
+# Single JS package (the Convex backend) — this file holds pnpm settings, not a
+# multi-package workspace. `allowBuilds` lets the named deps run install scripts;
+# esbuild needs it to materialize its native binary for vitest.
+allowBuilds:
+  esbuild: true

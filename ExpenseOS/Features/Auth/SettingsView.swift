@@ -15,6 +15,9 @@ struct SettingsView: View {
     @State private var verificationCode = ""
     @State private var isShowingPrivacy = false
 
+    private let client: ConvexClient
+    private let token: String
+
     init(
         email: String,
         deploymentURL: String,
@@ -25,6 +28,8 @@ struct SettingsView: View {
     ) {
         self.email = email
         self.deploymentURL = deploymentURL
+        self.client = client
+        self.token = token
         self.onSignOut = onSignOut
         self.onClose = onClose
         _twoFactor = State(wrappedValue: TwoFactorModel(client: client, token: token))
@@ -64,6 +69,12 @@ struct SettingsView: View {
                             .lineLimit(1)
                             .truncationMode(.middle)
                     }
+                    NavigationLink {
+                        DiagnosticsView(client: client, token: token, email: email)
+                    } label: {
+                        Label("Diagnostics", systemImage: "stethoscope")
+                    }
+                    .accessibilityIdentifier("settings.diagnostics")
                 }
 
                 Section("Privacy") {

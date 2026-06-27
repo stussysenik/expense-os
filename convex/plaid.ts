@@ -254,6 +254,56 @@ export const createLinkToken = action({
   }
 });
 
+// ---------------------------------------------------------------------------
+// Plaid Layer — phone-number login. `createLayerSession` and `loginWithLayer`
+// are authless: they ARE the sign-in path. Layer verifies the phone via Plaid's
+// own OTP, so a returned phone number authenticates the user (see auth.ts).
+// ---------------------------------------------------------------------------
+
+export const createLayerSession = action({
+  args: {},
+  handler: async () => {
+    // Opaque id for this Layer session; the real user is resolved by phone after.
+    const clientUserId = crypto.randomUUID();
+    const result = await plaid.createLayerSession(clientUserId);
+    return { linkToken: result.linkToken, expiration: result.expiration };
+  }
+});
+
+export const loginWithLayer = action({
+  args: { publicToken: v.string() },
+  handler: async (ctx, { publicToken }): Promise<{ token: string; displayName: string }> => {
+    const session = await plaid.getUserAccountSession(publicToken);
+    if (!session.phoneNumber) {
+      throw new ConvexError("Plaid Layer did not return a verified phone number.");
+    }
+
+    const { token, userId, displayName } = await ctx.runMutation(internal.auth.upsertLayerUser, {
+      phoneNumber: session.phoneNumber,
+      identity: session.identity
+    });
+
+    // Persist each Layer-linked Item. Layer already provides the access token, so
+    // there is no public-token exchange — we only look up the institution.
+    for (const item of session.items) {
+      const institution = await plaid.itemInstitution(item.accessToken);
+      const accessToken = await encryptSecret(item.accessToken);
+      await ctx.runMutation(internal.plaid.saveItem, {
+        userId,
+        itemId: item.itemId,
+        institutionId: institution.institutionId,
+        institutionName: institution.institutionName,
+        accessToken
+      });
+    }
+
+    // Pull balances so the dashboard is populated the moment login completes.
+    if (session.items.length > 0) await refreshItemsForUser(ctx, userId);
+
+    return { token, displayName };
+  }
+});
+
 export const exchangePublicToken = action({
   args: { token: v.string(), publicToken: v.string() },
   handler: async (ctx, { token, publicToken }) => {

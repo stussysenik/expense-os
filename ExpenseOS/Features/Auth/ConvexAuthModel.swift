@@ -29,10 +29,19 @@ private struct OkResult: Decodable {
 }
 
 private struct MeResult: Decodable {
-    let email: String
+    let email: String?
+    let phoneNumber: String?
+    let displayName: String
     let emailVerified: Bool
     let totpEnabled: Bool
     let assuranceLevel: String
+}
+
+// plaid:loginWithLayer returns a fresh session plus a display label (first name
+// or phone number) for the signed-in account.
+private struct LayerLoginResult: Decodable {
+    let token: String
+    let displayName: String
 }
 
 /// First-factor (and second-factor handoff) auth state for the Convex experience
@@ -65,10 +74,18 @@ final class ConvexAuthModel {
     nonisolated(unsafe) let client: ConvexClient
     private let sessionStore: KeychainSessionStore
 
+    /// Drives Plaid Layer phone login; reports its `publicToken` back here.
+    let layerController: ConvexLayerLinkController
+
     init(deploymentURL: String, sessionStore: KeychainSessionStore = KeychainSessionStore()) {
         self.deploymentURL = deploymentURL
-        self.client = ConvexClient(deploymentUrl: deploymentURL)
+        let client = ConvexClient(deploymentUrl: deploymentURL)
+        self.client = client
         self.sessionStore = sessionStore
+        self.layerController = ConvexLayerLinkController(client: client)
+        self.layerController.onPublicToken = { [weak self] publicToken in
+            await self?.loginWithLayer(publicToken: publicToken)
+        }
     }
 
     /// Clear any surfaced error (e.g. when opening the password-reset sheet).
@@ -93,9 +110,9 @@ final class ConvexAuthModel {
 
         if let me = await fetchMe(token: token) {
             if me.totpEnabled && me.assuranceLevel != "aal2" {
-                state = .awaitingTwoFactor(email: me.email, token: token)
+                state = .awaitingTwoFactor(email: me.displayName, token: token)
             } else {
-                state = .signedIn(email: me.email, token: token)
+                state = .signedIn(email: me.displayName, token: token)
             }
         } else {
             sessionStore.clear()
@@ -123,6 +140,34 @@ final class ConvexAuthModel {
             } else {
                 state = .signedIn(email: resolvedEmail, token: token)
             }
+        } catch {
+            errorMessage = Self.message(from: error)
+        }
+    }
+
+    /// Begin Plaid Layer phone login. Link presents its own UI; on success the
+    /// controller calls `loginWithLayer` via `onPublicToken`.
+    func startPhoneLogin(phoneNumber: String) async {
+        errorMessage = nil
+        await layerController.startLogin(phoneNumber: phoneNumber)
+    }
+
+    /// Exchange a Layer `publicToken` for a session: the server verifies the phone
+    /// (Plaid ran the OTP), find-or-creates the account, stores the permissioned
+    /// identity + any linked banks, and returns a bearer token.
+    func loginWithLayer(publicToken: String) async {
+        isWorking = true
+        errorMessage = nil
+        defer { isWorking = false }
+
+        do {
+            let result: LayerLoginResult = try await client.action(
+                "plaid:loginWithLayer",
+                with: ["publicToken": publicToken]
+            )
+            sessionStore.save(result.token)
+            // Phone-login users have no TOTP, so the session goes straight in.
+            state = .signedIn(email: result.displayName, token: result.token)
         } catch {
             errorMessage = Self.message(from: error)
         }

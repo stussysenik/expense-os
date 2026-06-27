@@ -144,6 +144,63 @@ export const signIn = mutation({
   }
 });
 
+// --- Plaid Layer phone login (instant onboarding) ------------------------------
+
+const layerIdentityArg = v.object({
+  firstName: v.optional(v.string()),
+  lastName: v.optional(v.string()),
+  email: v.optional(v.string()),
+  street: v.optional(v.string()),
+  street2: v.optional(v.string()),
+  city: v.optional(v.string()),
+  region: v.optional(v.string()),
+  postalCode: v.optional(v.string()),
+  country: v.optional(v.string()),
+  dateOfBirth: v.optional(v.string())
+});
+
+/**
+ * Find-or-create a user by their Plaid-verified phone number and open a session.
+ *
+ * The phone number is trusted because Plaid Layer runs the OTP itself — a returned
+ * `phone_number` is proof of ownership, so this is the authentication step. The
+ * Layer email lives only inside `identity` (never the top-level `email` field) so
+ * it can't collide with an email/password account. Phone users have no TOTP, so an
+ * aal1 session already satisfies `requireAssuredSession`.
+ *
+ * Called only from the server-trusted `plaid:loginWithLayer` action (after it has
+ * exchanged the public token), never directly by a client.
+ */
+export const upsertLayerUser = internalMutation({
+  args: { phoneNumber: v.string(), identity: layerIdentityArg },
+  handler: async (ctx, { phoneNumber, identity }) => {
+    const existing = await ctx.db
+      .query("users")
+      .withIndex("by_phone", (q) => q.eq("phoneNumber", phoneNumber))
+      .first();
+
+    let userId: Id<"users">;
+    if (existing) {
+      userId = existing._id;
+      // Refresh the permissioned identity on every login (it may have changed).
+      await ctx.db.patch(userId, { identity, phoneVerified: true });
+    } else {
+      userId = await ctx.db.insert("users", {
+        phoneNumber,
+        phoneVerified: true,
+        identity,
+        emailVerified: false,
+        totpEnabled: false,
+        createdAt: Date.now()
+      });
+    }
+
+    const token = await createSession(ctx, userId, "aal1");
+    const displayName = identity.firstName ?? phoneNumber;
+    return { token, userId, displayName, phoneNumber };
+  }
+});
+
 export const signOut = mutation({
   args: { token: v.string() },
   handler: async (ctx, { token }) => {
@@ -165,10 +222,14 @@ export const me = query({
   handler: async (ctx, { token }) => {
     const resolved = await resolveSession(ctx, token);
     if (!resolved) return null;
+    const { user } = resolved;
     return {
-      email: resolved.user.email,
-      emailVerified: resolved.user.emailVerified,
-      totpEnabled: resolved.user.totpEnabled,
+      email: user.email ?? null,
+      phoneNumber: user.phoneNumber ?? null,
+      // What to show as the account label: email, else phone, else a fallback.
+      displayName: user.email ?? user.phoneNumber ?? "Account",
+      emailVerified: user.emailVerified,
+      totpEnabled: user.totpEnabled,
       assuranceLevel: resolved.session.assuranceLevel
     };
   }
@@ -303,13 +364,15 @@ export const prepareEmailVerification = internalMutation({
   > => {
     const resolved = await resolveSession(ctx, sessionToken);
     if (!resolved) return { status: "noSession" };
-    if (resolved.user.emailVerified) return { status: "alreadyVerified" };
+    // No email to verify (phone-login account) is treated as nothing-to-do.
+    if (resolved.user.emailVerified || !resolved.user.email) return { status: "alreadyVerified" };
+    const email = resolved.user.email;
     // Throttle verification-email re-sends per user (anti email-bombing).
     const key = `emailverify:${resolved.user._id}`;
     if (await lockoutError(ctx, key)) return { status: "noSession" };
     await recordFailure(ctx, key);
     const token = await mintAuthToken(ctx, resolved.user._id, "emailVerify", EMAIL_VERIFY_TTL_MS);
-    return { status: "minted", token, email: resolved.user.email };
+    return { status: "minted", token, email };
   }
 });
 

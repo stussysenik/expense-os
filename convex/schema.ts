@@ -19,12 +19,35 @@ const encryptedBlob = v.object({
   keyIv: v.string()
 });
 
+// Plaid-Layer-permissioned identity, captured at phone login. Every field is
+// optional because Layer returns only what the user has shared with Plaid.
+const layerIdentity = v.object({
+  firstName: v.optional(v.string()),
+  lastName: v.optional(v.string()),
+  email: v.optional(v.string()),
+  street: v.optional(v.string()),
+  street2: v.optional(v.string()),
+  city: v.optional(v.string()),
+  region: v.optional(v.string()),
+  postalCode: v.optional(v.string()),
+  country: v.optional(v.string()),
+  dateOfBirth: v.optional(v.string())
+});
+
 export default defineSchema({
   users: defineTable({
-    email: v.string(),
-    // Argon2id/scrypt hash — never the plaintext password.
-    passwordHash: v.string(),
+    // Optional: phone-login (Plaid Layer) users may have no email and no password.
+    // Email/password accounts still set both; `by_email` lookups are unaffected.
+    email: v.optional(v.string()),
+    // Argon2id/scrypt hash — never the plaintext password. Absent for phone-only users.
+    passwordHash: v.optional(v.string()),
     emailVerified: v.boolean(),
+    // Plaid-verified phone number (E.164). Present for Layer-login users; the
+    // Layer OTP that Plaid runs is what proves ownership, so this is trusted.
+    phoneNumber: v.optional(v.string()),
+    phoneVerified: v.optional(v.boolean()),
+    // Identity Plaid Layer returned for this user (name/email/address/DOB).
+    identity: v.optional(layerIdentity),
     // TOTP second factor. Absent until enrollment; secret stored encrypted.
     // While enrolling, the secret is present but `totpEnabled` is still false.
     totpSecret: v.optional(encryptedBlob),
@@ -32,7 +55,9 @@ export default defineSchema({
     // Last TOTP counter step consumed at sign-in — rejects code replay within a step.
     totpLastUsedStep: v.optional(v.number()),
     createdAt: v.number()
-  }).index("by_email", ["email"]),
+  })
+    .index("by_email", ["email"])
+    .index("by_phone", ["phoneNumber"]),
 
   sessions: defineTable({
     userId: v.id("users"),

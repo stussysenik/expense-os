@@ -13,6 +13,7 @@ struct AuthView: View {
     @State private var mode: Mode = .signIn
     @State private var email = ""
     @State private var password = ""
+    @State private var phoneNumber = ""
     @State private var isPasswordVisible = false
     @State private var isResetting = false
     @State private var resetConfirmation: String?
@@ -20,7 +21,7 @@ struct AuthView: View {
     @State private var isShowingPrivacy = false
     @FocusState private var focusedField: Field?
 
-    private enum Field { case email, password }
+    private enum Field { case email, password, phone }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 28) {
@@ -122,6 +123,51 @@ struct AuthView: View {
             .disabled(!canSubmit)
             .accessibilityIdentifier("auth.submit")
 
+            // Phone login via Plaid Layer — mode-agnostic (it both creates and
+            // resumes an account). Plaid runs the OTP, so no password is needed.
+            VStack(spacing: 10) {
+                Text("or")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+
+                TextField("Phone number", text: $phoneNumber)
+                    .textContentType(.telephoneNumber)
+                    .keyboardType(.phonePad)
+                    .textFieldStyle(.roundedBorder)
+                    .focused($focusedField, equals: .phone)
+                    .accessibilityIdentifier("auth.phone")
+
+                Button {
+                    focusedField = nil
+                    model.layerController.clearError()
+                    Task { await model.startPhoneLogin(phoneNumber: phoneNumber) }
+                } label: {
+                    HStack {
+                        if model.layerController.isLinking {
+                            ProgressView().controlSize(.small)
+                        }
+                        Text("Continue with phone")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.large)
+                .disabled(model.layerController.isLinking || phoneDigits < 10)
+                .accessibilityIdentifier("auth.phone.submit")
+
+                if let layerError = model.layerController.errorMessage {
+                    Text(layerError)
+                        .font(.footnote)
+                        .foregroundStyle(.red)
+                        .accessibilityIdentifier("auth.phone.error")
+                }
+
+                Text("Sandbox: 415-555-0011 · code 123456")
+                    .font(.caption2.monospaced())
+                    .foregroundStyle(.tertiary)
+            }
+
             if mode == .signIn {
                 Button("Forgot password?") {
                     model.clearError()
@@ -150,6 +196,10 @@ struct AuthView: View {
         .sheet(isPresented: $isShowingPrivacy) {
             PrivacyPolicyView()
         }
+    }
+
+    private var phoneDigits: Int {
+        phoneNumber.filter(\.isNumber).count
     }
 
     private var canSubmit: Bool {

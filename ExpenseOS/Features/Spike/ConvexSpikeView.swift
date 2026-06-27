@@ -86,20 +86,12 @@ struct ConvexSpikeView: View {
                 spendSection(snapshot)
 
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Cards · by balance")
+                    Text("Your cards")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                         .accessibilityIdentifier("spike.cards.heading")
 
-                    VStack(spacing: 0) {
-                        ForEach(snapshot.cards) { card in
-                            cardRow(card, currencyCode: snapshot.currencyCode)
-
-                            if card.id != snapshot.cards.last?.id {
-                                Divider()
-                            }
-                        }
-                    }
+                    CreditCardCarousel(cards: snapshot.cards, currencyCode: snapshot.currencyCode)
                 }
             }
             .padding(.horizontal, AppTheme.outerPadding)
@@ -317,66 +309,6 @@ struct ConvexSpikeView: View {
             }
         }
         .accessibilityIdentifier("spike.spend")
-    }
-
-    private func cardRow(_ card: ConvexCard, currencyCode: String) -> some View {
-        HStack(alignment: .top, spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(card.name)
-                    .font(.body.weight(.medium))
-                Text(kindTitle(card.kind))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                if let utilization = card.utilization {
-                    Text("\(Int((utilization * 100).rounded()))% utilization")
-                        .font(.caption2)
-                        .foregroundStyle(.tertiary)
-                }
-                if card.spendMonthToDate > 0 {
-                    Text("\(card.spendMonthToDate.formatted(.currency(code: currencyCode))) this month")
-                        .font(.caption2)
-                        .foregroundStyle(.tertiary)
-                        .monospacedDigit()
-                }
-                if card.overdue {
-                    Text("Overdue")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(.red)
-                }
-            }
-
-            Spacer(minLength: 12)
-
-            VStack(alignment: .trailing, spacing: 4) {
-                Text(card.currentBalance, format: .currency(code: currencyCode))
-                    .font(.body.weight(.semibold))
-                    .monospacedDigit()
-                if let dueDate = card.dueDate {
-                    Text("Due \(formattedDate(dueDate))")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                if let minimumDue = card.minimumDue {
-                    Text("Min \(minimumDue.formatted(.currency(code: currencyCode)))")
-                        .font(.caption2)
-                        .foregroundStyle(.tertiary)
-                        .monospacedDigit()
-                }
-            }
-        }
-        .padding(.vertical, 14)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("spike.card.\(card.id)")
-    }
-
-    private func kindTitle(_ raw: String) -> String {
-        switch raw {
-        case "chargeCard", "charge_card": "Charge card"
-        case "creditCard", "credit_card": "Credit card"
-        case "lineOfCredit", "line_of_credit": "Line of credit"
-        case "loan": "Loan"
-        default: raw
-        }
     }
 
     private func formattedDate(_ raw: String?) -> String {

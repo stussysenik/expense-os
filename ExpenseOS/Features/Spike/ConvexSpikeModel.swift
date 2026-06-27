@@ -114,6 +114,7 @@ final class ConvexSpikeModel {
         if case .failed = state {
             state = hasLoaded ? state : .connecting
         }
+        if !hasLoaded { DiagnosticsCenter.shared.report(convexState: .connecting) }
 
         var attempt = 0
         while !Task.isCancelled {
@@ -126,16 +127,20 @@ final class ConvexSpikeModel {
                     attempt = 0 // healthy data resets the backoff budget
                     hasLoaded = true
                     state = .loaded(snapshot)
+                    DiagnosticsCenter.shared.reportSnapshot()
                 }
             } catch is CancellationError {
                 return
             } catch {
                 errored = true
                 attempt += 1
+                let message = Self.message(from: error)
                 guard attempt <= retryPolicy.maxAttempts else {
-                    state = .failed(message: Self.message(from: error), attempt: attempt)
+                    state = .failed(message: message, attempt: attempt)
+                    DiagnosticsCenter.shared.reportConvexFailure(message, attempt: attempt, terminal: true)
                     return
                 }
+                DiagnosticsCenter.shared.reportConvexFailure(message, attempt: attempt, terminal: false)
                 if !hasLoaded { state = .connecting }
             }
 
