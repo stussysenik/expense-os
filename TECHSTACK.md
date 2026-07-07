@@ -18,17 +18,25 @@
 - `ExpenseOSCore` owns the domain models and debt projection logic.
 - Managed entirely via TCA Reducers and pure functions.
 
-## Backend (Convex — secure finance hub)
+## Backend (Appwrite Cloud — secure finance hub)
 
-- Convex (TypeScript) is the ONLY production backend: typed queries/mutations/actions with a reactive Swift client and per-document access control.
-- Vector search via Convex for future ML/AI embeddings.
-- **Authentication:** Convex Auth + Clerk (or Apple Sign In) handles all identity, session management, and 2FA. No custom crypto or hash handling.
-- Plaid is reached from Convex V8 actions via `fetch`; access tokens are AES-256-GCM envelope-encrypted at rest.
-- Incremental `/transactions/sync` with per-item cursor + 24-month retention; signed Plaid webhooks drive background re-sync.
-- Vitest (`convex-test`) for backend tests; `convex codegen` + `tsc` for the typed surface.
+- Appwrite Cloud is the ONLY backend: a Database with per-user collections and three
+  Node (TypeScript) Functions, addressed from iOS through the first-party Appwrite
+  Swift SDK. Every Function scopes its reads/writes to the `x-appwrite-user-id`
+  Appwrite injects on authenticated executions.
+- **Authentication:** the Appwrite Account API — native email/password, TOTP MFA, and
+  password recovery. No third-party identity provider; the session secret lives in the
+  iOS Keychain.
+- Plaid is reached from `plaid-*` Functions using server-only secrets; access tokens
+  are stored in the `plaid_items` collection behind the server API key.
+- `compute-dashboard` projects linked accounts + Plaid Liabilities into the debt
+  snapshot (owed-now, 7/30-day due windows, next due date, internal debt-pressure).
+- Vitest covers the `compute-dashboard` rollup math only; the Plaid glue Functions are
+  deploy-and-verify. `tsc` builds each Function to `dist/index.js`.
 
 ## Integration
 
-- Plaid Link for bank and card connection; the iOS connect flow calls Convex actions.
-- One reactive `dashboard:snapshot` query unifies debt + spend.
+- Plaid Link for bank and card connection; the iOS connect flow invokes the Appwrite
+  Functions via `Functions.createExecution` (session-authenticated).
+- `compute-dashboard` unifies debt into one snapshot the client polls once a minute.
 - A mock Plaid gateway returns deterministic data when no credentials are configured.

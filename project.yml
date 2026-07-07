@@ -14,9 +14,9 @@ settings:
     MARKETING_VERSION: 0.1.0
 
 packages:
-  ConvexMobile:
-    url: https://github.com/get-convex/convex-swift
-    exactVersion: 0.8.1
+  Appwrite:
+    url: https://github.com/appwrite/sdk-for-apple
+    from: 6.0.0
   ComposableArchitecture:
     url: https://github.com/pointfreeco/swift-composable-architecture
     exactVersion: 1.26.0
@@ -45,8 +45,8 @@ targets:
     dependencies:
       - target: ExpenseOSCore
       - framework: Vendor/LinkKit.xcframework
-      - package: ConvexMobile
-        product: ConvexMobile
+      - package: Appwrite
+        product: Appwrite
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.s3nik.expenseos

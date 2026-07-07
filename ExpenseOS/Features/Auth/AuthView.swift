@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// First-factor sign-in / sign-up screen that gates the Convex experience.
+/// First-factor sign-in / sign-up screen that gates the Appwrite experience.
 /// Calm, single-column form consistent with the dashboard's restrained aesthetic.
 struct AuthView: View {
-    @Bindable var model: ConvexAuthModel
+    @Bindable var model: AppwriteAuthModel
 
     enum Mode: String, CaseIterable {
         case signIn = "Sign in"
@@ -13,7 +13,6 @@ struct AuthView: View {
     @State private var mode: Mode = .signIn
     @State private var email = ""
     @State private var password = ""
-    @State private var phoneNumber = ""
     @State private var isPasswordVisible = false
     @State private var isResetting = false
     @State private var resetConfirmation: String?
@@ -21,7 +20,7 @@ struct AuthView: View {
     @State private var isShowingPrivacy = false
     @FocusState private var focusedField: Field?
 
-    private enum Field { case email, password, phone }
+    private enum Field { case email, password }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 28) {
@@ -123,51 +122,6 @@ struct AuthView: View {
             .disabled(!canSubmit)
             .accessibilityIdentifier("auth.submit")
 
-            // Phone login via Plaid Layer — mode-agnostic (it both creates and
-            // resumes an account). Plaid runs the OTP, so no password is needed.
-            VStack(spacing: 10) {
-                Text("or")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-
-                TextField("Phone number", text: $phoneNumber)
-                    .textContentType(.telephoneNumber)
-                    .keyboardType(.phonePad)
-                    .textFieldStyle(.roundedBorder)
-                    .focused($focusedField, equals: .phone)
-                    .accessibilityIdentifier("auth.phone")
-
-                Button {
-                    focusedField = nil
-                    model.layerController.clearError()
-                    Task { await model.startPhoneLogin(phoneNumber: phoneNumber) }
-                } label: {
-                    HStack {
-                        if model.layerController.isLinking {
-                            ProgressView().controlSize(.small)
-                        }
-                        Text("Continue with phone")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.large)
-                .disabled(model.layerController.isLinking || phoneDigits < 10)
-                .accessibilityIdentifier("auth.phone.submit")
-
-                if let layerError = model.layerController.errorMessage {
-                    Text(layerError)
-                        .font(.footnote)
-                        .foregroundStyle(.red)
-                        .accessibilityIdentifier("auth.phone.error")
-                }
-
-                Text("Sandbox: 415-555-0011 · code 123456")
-                    .font(.caption2.monospaced())
-                    .foregroundStyle(.tertiary)
-            }
-
             if mode == .signIn {
                 Button("Forgot password?") {
                     model.clearError()
@@ -175,10 +129,6 @@ struct AuthView: View {
                 }
                 .font(.footnote)
                 .accessibilityIdentifier("auth.forgotPassword")
-
-                Text("Demo: spike@expenseos.dev · Password123")
-                    .font(.caption2.monospaced())
-                    .foregroundStyle(.tertiary)
             }
 
             Spacer()
@@ -198,13 +148,8 @@ struct AuthView: View {
         }
     }
 
-    private var phoneDigits: Int {
-        phoneNumber.filter(\.isNumber).count
-    }
-
     private var canSubmit: Bool {
         guard !model.isWorking, !email.isEmpty, !password.isEmpty else { return false }
-        // Creating an account requires agreeing to the privacy policy (task 7.5).
         return mode == .signUp ? agreedToPrivacy : true
     }
 
@@ -215,31 +160,13 @@ struct AuthView: View {
         let email = email
         let password = password
         let mode = mode
-        
-        // Applying Temporal.io principles for durable execution and retries
+
         Task {
-            var attempts = 0
-            let maxAttempts = 3
-            var success = false
-            
-            while attempts < maxAttempts && !success {
-                attempts += 1
-                switch mode {
-                case .signIn:
-                    await model.signIn(email: email, password: password)
-                case .signUp:
-                    await model.signUp(email: email, password: password)
-                }
-                
-                // If the model error is empty after awaiting, it's considered a success
-                if model.errorMessage == nil {
-                    success = true
-                } else if attempts < maxAttempts {
-                    // Exponential backoff for temporal.io retry principles
-                    let delay = UInt64(pow(2.0, Double(attempts))) * 500_000_000 // 1s, 2s, 4s...
-                    try? await Task.sleep(nanoseconds: delay)
-                    model.clearError() // clear before retrying
-                }
+            switch mode {
+            case .signIn:
+                await model.signIn(email: email, password: password)
+            case .signUp:
+                await model.signUp(email: email, password: password)
             }
         }
     }

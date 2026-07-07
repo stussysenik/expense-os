@@ -5,8 +5,7 @@ artifacts/
 build/
 
 node_modules/
-backend/node_modules/
-backend/dist/
+appwrite/functions/*/dist/
 
 *.xcresult
 *.xccovreport

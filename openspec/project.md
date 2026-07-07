@@ -7,23 +7,23 @@ Explicitly NOT: a generic budgeting app, a bureau credit-score simulator, or a b
 
 ## Tech Stack
 - **iOS app:** SwiftUI, The Composable Architecture (TCA) for state management. WidgetKit extension. Shared `ExpenseOSCore` Swift package owns domain models.
-- **Backend:** Convex is the primary backend for app data, vector search (ML/AI scaling), and Plaid orchestration. Auth is handled by Convex Auth (Clerk/Apple).
+- **Backend:** Appwrite Cloud is the sole backend for app data and Plaid orchestration (Database + Node Functions). Auth is handled by the Appwrite Account API (email/password, TOTP MFA, recovery) — no third-party identity provider.
 - **Data provider:** Plaid (sandbox today; Limited + Full Production requested 2026-04-06).
 
 ## Project Conventions
 
 ### Code Style
 - Swift: Strict adherence to TCA patterns. UI is a pure projection of `State`. Actions trigger `Reducers`. Side effects are managed via `Dependencies`.
-- TypeScript/Convex: small, typed functions; validators on every public function.
+- TypeScript/Appwrite Functions: small, typed handlers; scope every query by `x-appwrite-user-id`.
 
 ### Architecture
 - Data-oriented, immutable designs. 
-- Single Backend Policy: No Express/Fastify node servers. Convex is the sole infrastructure.
-- Auth Policy: Do not reinvent security. Delegate 2FA and JWT issuance to established identity providers (Clerk) via Convex.
+- Single Backend Policy: No Express/Fastify node servers. Appwrite Cloud is the sole infrastructure.
+- Auth Policy: Do not reinvent security. Delegate identity, sessions, and 2FA to the Appwrite Account API.
 
 ### Testing
 - iOS: Point-Free's `TestStore` for exhaustive reducer testing. Snapshot testing for UI.
-- Backend: Vitest for Convex functions. Maestro for mobile E2E.
+- Backend: Vitest for the `compute-dashboard` rollup math. Maestro for mobile E2E.
 
 ### Git
 - Atomic commits; conventional-commit style messages. PRs off `main`.

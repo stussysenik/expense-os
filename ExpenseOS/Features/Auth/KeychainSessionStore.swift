@@ -6,10 +6,11 @@ import Security
 /// The token is the only secret kept on-device; everything else is re-fetched.
 struct KeychainSessionStore {
     private let service: String
-    private let account = "convex.session.token"
+    private let account: String
 
-    init(service: String = "com.s3nik.expenseos.session") {
+    init(service: String = "com.s3nik.expenseos.session", account: String = "appwrite.session.token") {
         self.service = service
+        self.account = account
     }
 
     private var baseQuery: [String: Any] {

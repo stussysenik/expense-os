@@ -1,0 +1,105 @@
+{
+  "projectId": "expenseos",
+  "projectName": "ExpenseOS",
+  "databases": [
+    { "$id": "main", "name": "main", "enabled": true }
+  ],
+  "collections": [
+    {
+      "$id": "plaid_items",
+      "databaseId": "main",
+      "name": "plaid_items",
+      "enabled": true,
+      "documentSecurity": true,
+      "permissions": [],
+      "attributes": [
+        { "key": "userId", "type": "string", "size": 64, "required": true, "array": false },
+        { "key": "itemId", "type": "string", "size": 128, "required": true, "array": false },
+        { "key": "accessToken", "type": "string", "size": 1024, "required": true, "array": false },
+        { "key": "institutionId", "type": "string", "size": 128, "required": false, "array": false },
+        { "key": "institutionName", "type": "string", "size": 256, "required": false, "array": false },
+        { "key": "status", "type": "string", "size": 32, "required": false, "array": false },
+        { "key": "createdAt", "type": "string", "size": 64, "required": false, "array": false }
+      ],
+      "indexes": [
+        { "key": "by_user", "type": "key", "attributes": ["userId"], "orders": ["ASC"] }
+      ]
+    },
+    {
+      "$id": "accounts",
+      "databaseId": "main",
+      "name": "accounts",
+      "enabled": true,
+      "documentSecurity": true,
+      "permissions": [],
+      "attributes": [
+        { "key": "userId", "type": "string", "size": 64, "required": true, "array": false },
+        { "key": "plaidItemId", "type": "string", "size": 128, "required": true, "array": false },
+        { "key": "accountId", "type": "string", "size": 128, "required": true, "array": false },
+        { "key": "name", "type": "string", "size": 256, "required": true, "array": false },
+        { "key": "officialName", "type": "string", "size": 256, "required": false, "array": false },
+        { "key": "type", "type": "string", "size": 32, "required": true, "array": false },
+        { "key": "subtype", "type": "string", "size": 32, "required": false, "array": false },
+        { "key": "currentBalance", "type": "double", "required": true, "array": false },
+        { "key": "availableBalance", "type": "double", "required": false, "array": false },
+        { "key": "currencyCode", "type": "string", "size": 8, "required": false, "array": false },
+        { "key": "creditLimit", "type": "double", "required": false, "array": false },
+        { "key": "lastStatementBalance", "type": "double", "required": false, "array": false },
+        { "key": "minimumPayment", "type": "double", "required": false, "array": false },
+        { "key": "nextPaymentDueDate", "type": "string", "size": 64, "required": false, "array": false },
+        { "key": "isOverdue", "type": "boolean", "required": false, "array": false, "default": false },
+        { "key": "createdAt", "type": "string", "size": 64, "required": false, "array": false }
+      ],
+      "indexes": [
+        { "key": "by_user", "type": "key", "attributes": ["userId"], "orders": ["ASC"] }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "$id": "plaid-create-link-token",
+      "name": "Plaid Create Link Token",
+      "runtime": "node-20.0",
+      "execute": ["users"],
+      "events": [],
+      "schedule": "",
+      "timeout": 15,
+      "enabled": true,
+      "logging": true,
+      "entrypoint": "dist/index.js",
+      "commands": "npm install && npm run build",
+      "scopes": ["users.read"],
+      "path": "appwrite/functions/plaid-create-link-token"
+    },
+    {
+      "$id": "plaid-exchange-public-token",
+      "name": "Plaid Exchange Public Token",
+      "runtime": "node-20.0",
+      "execute": ["users"],
+      "events": [],
+      "schedule": "",
+      "timeout": 30,
+      "enabled": true,
+      "logging": true,
+      "entrypoint": "dist/index.js",
+      "commands": "npm install && npm run build",
+      "scopes": ["databases.read", "databases.write"],
+      "path": "appwrite/functions/plaid-exchange-public-token"
+    },
+    {
+      "$id": "compute-dashboard",
+      "name": "Compute Dashboard",
+      "runtime": "node-20.0",
+      "execute": ["users"],
+      "events": [],
+      "schedule": "",
+      "timeout": 30,
+      "enabled": true,
+      "logging": true,
+      "entrypoint": "dist/index.js",
+      "commands": "npm install && npm run build",
+      "scopes": ["databases.read"],
+      "path": "appwrite/functions/compute-dashboard"
+    }
+  ]
+}

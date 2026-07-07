@@ -1,5 +1,6 @@
-# Single JS package (the Convex backend) — this file holds pnpm settings, not a
-# multi-package workspace. `allowBuilds` lets the named deps run install scripts;
-# esbuild needs it to materialize its native binary for vitest.
+# Root JS tooling holds the release pipeline (semantic-release) and one vitest suite
+# for the Appwrite Function rollup math. `allowBuilds` lets esbuild (vitest's bundler)
+# materialize its native binary. Each Appwrite Function under `appwrite/functions/*`
+# carries its own package.json and is built independently by the Appwrite CLI.
 allowBuilds:
   esbuild: true

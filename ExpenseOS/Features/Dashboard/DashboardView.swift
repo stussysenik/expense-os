@@ -4,7 +4,7 @@ import ExpenseOSCore
 
 struct DashboardView: View {
     @Bindable var model: DashboardModel
-    @Bindable var plaidLinkController: PlaidLinkController
+    @Bindable var plaidLinkController: AppwritePlaidController
     var onOpenSettings: () -> Void = {}
 
     var body: some View {

@@ -1,10 +1,9 @@
 import SwiftUI
 
-/// Sign-in second factor (task 3.7): shown when a password-verified session still
-/// needs 2FA. Accepts a 6-digit TOTP code or a recovery code and upgrades the
-/// session to aal2 via `ConvexAuthModel.verifyTwoFactor`.
+/// Sign-in second factor: shown when a password-verified session still needs 2FA.
+/// Accepts a 6-digit TOTP code and upgrades the session via Appwrite's MFA.
 struct TwoFactorVerifyView: View {
-    @Bindable var model: ConvexAuthModel
+    @Bindable var model: AppwriteAuthModel
 
     @State private var code = ""
     @FocusState private var focused: Bool
@@ -21,7 +20,7 @@ struct TwoFactorVerifyView: View {
                     .foregroundStyle(.tint)
                 Text("Two-factor verification")
                     .font(.title2.weight(.semibold))
-                Text("Enter the 6-digit code from your authenticator app, or one of your recovery codes.")
+                Text("Enter the 6-digit code from your authenticator app.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

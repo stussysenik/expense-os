@@ -11,17 +11,17 @@ SwiftUI debt dashboard. Shows the total you owe, which cards hold it, when each 
 - **App** — SwiftUI dashboard with totals, card names, due dates, balances, spend, a derived score, and a payment plan
 - **Widget** — same snapshot, at a glance
 - **Core** — shared domain models in `ExpenseOSCore`
-- **Backend** — Convex (TypeScript): auth + 2FA, encrypted Plaid integration, transaction sync, and reactive projection
+- **Backend** — Appwrite Cloud: Account auth (email/password + TOTP MFA + recovery), Plaid link/exchange Functions, and a `compute-dashboard` projection Function
 
 US-first via Plaid. Live data when linked, mock data until then.
 
 ## Status
 
-**Working** — Convex secure finance hub: account auth + TOTP 2FA, AES-256-encrypted Plaid link/exchange, incremental transaction sync (24-month retention), server-side spend aggregation + derived Debt Pressure score, forward-ordered payment plan, and signature-verified Plaid webhooks. Backend suite green (`vitest`), iOS builds on the simulator.
+**Working** — Appwrite migration: native Account auth (email/password, TOTP MFA, recovery), Plaid Link create/exchange through session-authenticated Functions, and a `compute-dashboard` rollup (owed-now, 7/30-day due windows, next due date, internal Debt Pressure score) backed by Plaid Liabilities. Rollup math green (`pnpm test`), iOS builds on the simulator.
 
-**In progress** — production cutover: live Plaid sandbox end-to-end validation, Maestro E2E, and widget surfacing of spend/score/next-payment (pending the app-group entitlement fix).
+**In progress** — backend deploy (`appwrite push` + Plaid secrets), live sandbox end-to-end validation, and Maestro E2E.
 
-**Legacy** — the Fastify backend (`backend/`) is retired from production paths and kept only as an optional local Plaid sandbox harness.
+**Not yet reimplemented on Appwrite** — incremental transaction sync, signed Plaid webhooks, and the forward-ordered payment plan (these lived in the retired Convex backend).
 
 ## Run
 
@@ -36,18 +36,17 @@ flowdeck build --scheme ExpenseOS --simulator "iPhone 17 Pro Max"
 flowdeck run   --scheme ExpenseOS --simulator "iPhone 17 Pro Max"
 ```
 
-Backend (Convex) — keep the dev watcher running so functions stay in sync:
+Backend (Appwrite) — deploy the collections + Functions, then point the app at the project:
 
 ```sh
-npx convex dev      # watcher + local deployment
-npx vitest run      # backend tests
+brew install appwrite-cli && appwrite login   # one time
+./scripts/deploy-appwrite.sh                   # push from appwrite.json + set variables
+pnpm test                                      # compute-dashboard rollup tests
 ```
 
-Convex env (set with `npx convex env set <KEY> <VALUE>`):
-Required: `ENCRYPTION_MASTER_KEY` (envelope-encryption master key).
-For live Plaid: `PLAID_ENV` (`sandbox` default), `PLAID_CLIENT_ID`, `PLAID_SECRET`.
-Optional: `PLAID_REDIRECT_URI`, `PLAID_WEBHOOK_URL` (`<CONVEX_SITE_URL>/plaid/webhook`), `RESEND_API_KEY` (email; logs to console if unset).
-Without Plaid credentials the backend runs a deterministic mock gateway.
+Fill `APPWRITE_*` and `PLAID_*` in `.env.local` first (`PLAID_ENV` defaults to `sandbox`).
+See [`appwrite/README.md`](./appwrite/README.md) for the full flow. Without linked
+accounts the dashboard shows a deterministic mock snapshot.
 
 ## Structure
 
@@ -56,8 +55,8 @@ ExpenseOS/        App and SwiftUI views
 ExpenseOSCore/    Domain models, projection, services
 ExpenseOSWidget/  WidgetKit extension
 ExpenseOSTests/   Unit tests
-convex/           Convex backend: auth, 2FA, Plaid, sync, snapshot, payments
-backend/          Legacy Fastify API (optional local Plaid sandbox harness)
+appwrite/         Appwrite Functions (Plaid link/exchange, compute-dashboard) + docs
+appwrite.json     Appwrite project, collections, and function declarations
 openspec/         Specs and change proposals
 docs/             Architecture, scoring, flow references
 ```

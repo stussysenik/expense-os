@@ -6,19 +6,13 @@
   "packageManager": "pnpm@11.5.1",
   "scripts": {
     "release": "semantic-release",
-    "convex:dev": "convex dev",
     "test": "vitest run"
   },
-  "dependencies": {
-    "convex": "^1.41.0"
-  },
   "devDependencies": {
-    "@edge-runtime/vm": "^5.0.0",
     "@semantic-release/commit-analyzer": "^13.0.1",
     "@semantic-release/github": "^11.0.6",
     "@semantic-release/release-notes-generator": "^14.1.0",
     "@types/node": "^22.10.0",
-    "convex-test": "^0.0.53",
     "semantic-release": "^24.2.3",
     "typescript": "^5.7.0",
     "vitest": "^2.1.0"
